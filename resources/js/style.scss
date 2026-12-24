@@ -225,6 +225,13 @@ body {
     z-index: 200;
     padding-bottom: 20px;
     padding-top: 10px;
+
+    // Centred on a phone, a wide logo would run under the language button in
+    // the corner: keep clear of the button (5px in, plus a 10px gap) on both
+    // sides.
+    @media (max-width: 500px) {
+      max-width: calc(100vw - 2 * (var(--icon-only-button-width) + 15px));
+    }
   }
 }
 
