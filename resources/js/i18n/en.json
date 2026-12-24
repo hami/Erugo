@@ -1052,7 +1052,8 @@
       "requestDeletion": "Failed to request share deletion",
       "undoDeletion": "Failed to undo share deletion request",
       "removeEntry": "Couldn’t remove the share record",
-      "deleteImmediately": "Couldn’t delete the share"
+      "deleteImmediately": "Couldn’t delete the share",
+      "shareDownload": "Failed to download share"
     },
     "invite": {
       "message": "Message (optional)"
@@ -1122,7 +1123,79 @@
       "password": "Share password",
       "password_confirm": "Confirm share password",
       "password_protect_description": "Recipients will need this password to download the share. Keep a copy somewhere safe. Erugo can’t recover it later.",
-      "remove_password": "Remove password"
+      "remove_password": "Remove password",
+      "locked_hidden": {
+        "label": "Hidden until unlocked",
+        "files": "The file list",
+        "stats": "The file count and total size",
+        "message": "The message to recipients",
+        "sender": "The sender's name",
+        "name": "The share's name",
+        "help": "The expiry date always shows.",
+        "summary_none": "Nothing",
+        "summary_all": "All",
+        "short": {
+          "files": "File list",
+          "stats": "Count and size",
+          "message": "Message",
+          "sender": "Sender",
+          "name": "Name"
+        }
+      },
+      "manage": {
+        "details": "Details",
+        "details_title": "Edit details",
+        "recipients_tab": "Recipients ({value})",
+        "access_tab": "Link & password",
+        "name_required": "The share needs a name",
+        "new_password": "New password",
+        "save": "Save changes",
+        "saved": "Share updated",
+        "save_failed": "Failed to update share"
+      },
+      "recipients": {
+        "none": "No recipients are recorded for this share.",
+        "last_sent": "Last emailed {date}",
+        "resend": "Email the link again",
+        "edit": "Edit recipient",
+        "remove": "Remove recipient",
+        "confirm_remove": "Remove",
+        "removed": "{name} removed",
+        "sent": "Link sent to {name}",
+        "add": "Add recipient",
+        "added": "{name} added",
+        "added_sent": "{name} added and sent the link",
+        "send_now": "Email them the link now",
+        "need_name_email": "Enter a name and an email address",
+        "invalid_email": "That email address isn't valid"
+      },
+      "access": {
+        "mode_link": "New link",
+        "mode_link_help": "The current link stops working. The password stays the same.",
+        "mode_password": "Change password",
+        "mode_set_password": "Set a password",
+        "mode_password_help": "The link stays the same. The password changes.",
+        "mode_both": "New link and password",
+        "mode_both_help": "Change both the link and the password together.",
+        "next": "Next",
+        "back": "Back",
+        "notify_heading": "Tell recipients?",
+        "notify_all": "{value, plural, one {Email the recipient} other {Email all # recipients}}",
+        "notify_some": "Choose who to email",
+        "notify_none": "Don't email anyone",
+        "include_password": "Include the new password in the email",
+        "apply_link": "Create new link",
+        "apply_password": "Change password",
+        "apply_both": "Change link and password",
+        "done_link": "New link created",
+        "done_password": "Password changed",
+        "done_both": "Link and password changed",
+        "failed": "Failed to change the share",
+        "link_warning": "The current link stops working straight away. Anyone who still needs the files will need the new link.",
+        "done_link_notified": "{value, plural, one {New link created and sent to # recipient} other {New link created and sent to # recipients}}",
+        "done_password_notified": "{value, plural, one {Password changed and # recipient told} other {Password changed and # recipients told}}",
+        "done_both_notified": "{value, plural, one {Link and password changed and # recipient told} other {Link and password changed and # recipients told}}"
+      }
     },
     "stats": {
       "downloads": {
@@ -1376,7 +1449,8 @@
         "mail_server": "Mail server",
         "credentials": "Credentials",
         "sender": "Sender",
-        "security": "Account security"
+        "security": "Account security",
+        "recipients": "Recipients"
       },
       "login_message_placeholder": "Sign in to upload files.",
       "trusted_proxies_hint": "Press Enter or type a comma after each IP address or CIDR range. Never use * if visitors can reach Erugo directly.",
@@ -1563,7 +1637,27 @@
       "login_page_mode_providers_only": "Only auth providers and passkeys",
       "login_page_mode_providers_first": "Auth providers and passkeys, with a \"Sign in with email\" button",
       "login_page_mode_help": "With no auth provider or passkey sign-in turned on, the email form is always shown. Add ?login=email to the address to get the email form whatever this is set to.",
-      "login_page_description": "If everyone signs in through an auth provider such as Microsoft or Google, you can hide the email and password form or put it behind a button. The \"Create account\" button goes with it. This only changes the page: anyone with a password can still sign in with it, and the mobile app still signs in with a password."
+      "login_page_description": "If everyone signs in through an auth provider such as Microsoft or Google, you can hide the email and password form or put it behind a button. The \"Create account\" button goes with it. This only changes the page: anyone with a password can still sign in with it, and the mobile app still signs in with a password.",
+      "admin_download_expired_enabled": "Let admins download expired shares",
+      "admin_download_expired_enabled_description": "Lets admins download any share whose files haven't been cleaned up yet, including expired, used-up and password-protected ones. These downloads don't count towards a share's download limit.",
+      "owner_download_expired_enabled": "Let people download their own expired shares",
+      "owner_download_expired_enabled_description": "Lets people download their own shares from My Shares until the files are cleaned up, even after the share has expired or run out of downloads. These downloads don't count either.",
+      "locked_hidden_defaults": "Hidden on locked shares",
+      "locked_hidden_defaults_description": "What a password-protected share hides until the password is entered. These are the starting choices for new shares. They can be changed for each share.",
+      "remember_recipients_default": "Remember recipients on new shares",
+      "remember_recipients_default_description": "Keeps the people a share is sent to on the share, so they can be emailed the link again or told when the link or password changes. The uploader can untick it for a share. Recipients are still emailed the link once.",
+      "recipient_suggestions_enabled": "Suggest past recipients",
+      "recipient_suggestions_enabled_description": "When adding a recipient, offer people the user has sent shares to before. Each user only ever sees their own contacts.",
+      "password_in_email_allowed": "Allow new passwords in emails",
+      "password_in_email_allowed_description": "Lets people choose to put a share's new password in the email telling recipients it changed. Turn this off if passwords should only ever be passed on another way.",
+      "forget_recipient": "Forget a recipient",
+      "forget_recipient_description": "Removes an email address from the recipients of every share, for example when someone asks to be forgotten. Emails already sent can't be recalled. Recipients are also removed when a share's files are cleaned up.",
+      "forget_recipient_button": "Forget",
+      "forget_recipient_confirm": "Remove {email} from the recipients of every share? This can't be undone.",
+      "auth_provider_config_team_id": "Team ID",
+      "auth_provider_config_key_id": "Key ID",
+      "auth_provider_config_private_key": "Private key (.p8 contents)",
+      "forget_recipient_done": "{value, plural, =0 {{email} wasn't on any share} one {{email} removed from # share} other {{email} removed from # shares}}"
     },
     "system_auth_provider_info_link": "About {name}",
     "table": {
@@ -2034,7 +2128,8 @@
     "pause": "Pause upload",
     "resume": "Resume upload",
     "size_exceeded": "This share exceeds the {limit} size limit.",
-    "upload_failed": "Upload failed. {reason}"
+    "upload_failed": "Upload failed. {reason}",
+    "remember_recipients": "Remember recipients on this share"
   },
   "uploading": {
     "files": "{value, plural, one {Uploading # file} other {Uploading # files}}"
@@ -2086,5 +2181,6 @@
       "expired_on": "Expired {date}",
       "open": "Open share page"
     }
-  }
+  },
+  "Share Access Changed": "Share Access Changed"
 }

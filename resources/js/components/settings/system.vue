@@ -13,15 +13,19 @@ import {
   AlertTriangle,
   CircleAlert,
   ArrowUpRight,
-  Bell
+  Bell,
+  Lock,
+  Users
 } from 'lucide-vue-next'
 import {
   getSettingsByGroup,
   saveSettingsById,
   getProxyStatus,
   getLicenceStatus,
-  refreshLicence
+  refreshLicence,
+  forgetRecipient
 } from '../../api'
+import { LOCKED_HIDEABLE } from '../../domData'
 
 import { useToast } from 'vue-toastification'
 import { mapSettings } from '../../utils'
@@ -60,6 +64,16 @@ const settings = ref({
   clean_files_after_days: '',
   share_url_mode: 'haiku',
   share_url_pattern: '******',
+  remember_recipients_default: true,
+  recipient_suggestions_enabled: true,
+  password_in_email_allowed: true,
+  admin_download_expired_enabled: true,
+  owner_download_expired_enabled: true,
+  locked_hidden_default_files: true,
+  locked_hidden_default_stats: true,
+  locked_hidden_default_message: true,
+  locked_hidden_default_sender: true,
+  locked_hidden_default_name: true,
   emails_share_downloaded_enabled: '',
   smtp_host: '',
   smtp_port: '',
@@ -452,6 +466,28 @@ const trustDetectedProxy = () => {
   settings.value.trusted_proxies = updateList(settings.value.trusted_proxies, peer)
 }
 
+// Remove one email address from the recipients of every share, for someone who
+// asks to be forgotten. Not a setting, so it stays out of the settings above.
+const forgetEmail = ref('')
+const handleForgetRecipient = async () => {
+  const email = forgetEmail.value.trim()
+  if (!email) return
+  const confirmed = await confirmDialog.show({
+    title: label('forget_recipient'),
+    message: t.value('settings.system.forget_recipient_confirm', { email }),
+    okText: label('forget_recipient_button'),
+    cancelText: t.value('settings.cancel')
+  })
+  if (!confirmed) return
+  try {
+    const removed = await forgetRecipient(email)
+    toast.success(t.value('settings.system.forget_recipient_done', { email, value: removed }))
+    forgetEmail.value = ''
+  } catch (error) {
+    toast.error(error.message)
+  }
+}
+
 // Secret settings (the server marks them with is_set) never come down with a
 // value. We only send one back if the admin typed a new value or asked to
 // clear it. Shape: { smtp_password: { isSet: true, clear: false } }
@@ -608,6 +644,8 @@ const toggleClearSecret = (key) => {
                 type="number" v-model="settings.clean_files_after_days" :unit="label('days')" placeholder="30"
               />
             </div>
+            <SettingsField v-bind="field('admin_download_expired_enabled')" type="checkbox" v-model="settings.admin_download_expired_enabled" />
+            <SettingsField v-bind="field('owner_download_expired_enabled')" type="checkbox" v-model="settings.owner_download_expired_enabled" />
           </SettingsGroup>
 
           <SettingsGroup :icon="CloudUpload" :title="label('groups.uploads')" field-help>
@@ -630,6 +668,30 @@ const toggleClearSecret = (key) => {
               :help="label('allow_file_replacement_description')" v-model="settings.allow_file_replacement" true-value="1" false-value="0"
             />
             <SettingsField anchor="reverse_shares" v-bind="field('allow_reverse_shares')" type="checkbox" v-model="settings.allow_reverse_shares" />
+          </SettingsGroup>
+
+          <SettingsGroup id="recipients" :icon="Users" :title="label('groups.recipients')" field-help>
+            <SettingsField v-bind="field('remember_recipients_default')" type="checkbox" v-model="settings.remember_recipients_default" />
+            <SettingsField v-bind="field('recipient_suggestions_enabled')" type="checkbox" v-model="settings.recipient_suggestions_enabled" />
+            <SettingsField v-bind="field('password_in_email_allowed')" type="checkbox" v-model="settings.password_in_email_allowed" />
+            <SettingsField
+              v-bind="field('forget_recipient')" type="email" v-model="forgetEmail"
+              :placeholder="$t('settings.users.email')" autocomplete="off" @keydown.enter.prevent="handleForgetRecipient"
+            >
+              <template #below>
+                <button type="button" class="secondary" :disabled="!forgetEmail.trim()" @click="handleForgetRecipient">
+                  {{ label('forget_recipient_button') }}
+                </button>
+              </template>
+            </SettingsField>
+          </SettingsGroup>
+
+          <SettingsGroup id="locked_shares" :icon="Lock" :title="label('locked_hidden_defaults')" :help="label('locked_hidden_defaults_description')">
+            <SettingsField
+              v-for="detail in LOCKED_HIDEABLE" :key="detail" :id="`locked_hidden_default_${detail}`"
+              :label="$t(`settings.share.locked_hidden.${detail}`)" type="checkbox"
+              v-model="settings[`locked_hidden_default_${detail}`]"
+            />
           </SettingsGroup>
 
           <SettingsGroup id="share_url_generation" :icon="Link2" :title="label('share_url_generation')" field-help>

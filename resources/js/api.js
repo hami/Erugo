@@ -1295,6 +1295,52 @@ export const getShare = async (id, password = null) => {
   return data.data.share
 }
 
+// Share management: the owner's, or an admin's
+
+const shareRequest = async (path, method, body) => {
+  const response = await fetchWithAuth(`${apiUrl}/api/${path}`, {
+    method,
+    headers: {
+      ...addJsonHeader()
+    },
+    body: body ? JSON.stringify(body) : undefined
+  })
+  const data = await response.json()
+  if (!response.ok) {
+    const error = new Error(data.message)
+    error.errors = data.data?.errors
+    throw error
+  }
+  return data.data
+}
+
+// A short-lived link that downloads a share whatever its state, until its files are cleaned up
+export const getSignedDownloadLink = async (id) => (await shareRequest(`shares/${id}/download-link`, 'POST')).url
+
+// { name, locked_hidden, remove_password }
+export const updateShare = async (id, changes) => (await shareRequest(`shares/${id}`, 'PUT', changes)).share
+
+// { new_link, password, password_confirmation, notify, include_password }
+export const changeShareAccess = async (id, changes) => shareRequest(`shares/${id}/change-access`, 'POST', changes)
+
+export const addShareRecipient = async (shareId, recipient, send = false) =>
+  shareRequest(`shares/${shareId}/recipients`, 'POST', { ...recipient, send })
+
+export const updateShareRecipient = async (shareId, recipientId, changes) =>
+  shareRequest(`shares/${shareId}/recipients/${recipientId}`, 'PUT', changes)
+
+export const deleteShareRecipient = async (shareId, recipientId) =>
+  shareRequest(`shares/${shareId}/recipients/${recipientId}`, 'DELETE')
+
+export const resendShareRecipient = async (shareId, recipientId) =>
+  shareRequest(`shares/${shareId}/recipients/${recipientId}/resend`, 'POST')
+
+export const getRecipientSuggestions = async (query) =>
+  (await shareRequest(`recipients/suggestions?q=${encodeURIComponent(query)}`, 'GET')).recipients
+
+// Admin only: remove an email address from the recipients of every share
+export const forgetRecipient = async (email) => (await shareRequest('recipients/forget', 'POST', { email })).removed
+
 // Theme Methods
 export const getThemes = async () => {
   const response = await fetchWithAuth(`${apiUrl}/api/themes`, {
@@ -2356,6 +2402,9 @@ const clearTusFingerprint = (uploadUrl) => {
  * @param {Function} onProgress - Progress callback function
  * @param {Function} onComplete - Complete callback function
  * @param {Function} onError - Error callback function
+ * @param {Object} options - Optional share settings. One left out takes the system default.
+ *   lockedHidden: details to hide until the password is entered (see LOCKED_HIDEABLE)
+ *   rememberRecipients: keep the recipients on the share, to email them again later
  */
 export const uploadFilesInChunks = async (
   files,
@@ -2368,7 +2417,8 @@ export const uploadFilesInChunks = async (
   passwordConfirm,
   onProgress,
   onComplete,
-  onError
+  onError,
+  options = {}
 ) => {
   const newShareRequest = (uploadIds, filePaths, isBundle) => ({
     url: `${apiUrl}/api/uploads/create-share-from-uploads`,
@@ -2382,6 +2432,9 @@ export const uploadFilesInChunks = async (
       expiry_date: expiryDate,
       password: password,
       password_confirm: passwordConfirm,
+      // JSON leaves undefined values out
+      locked_hidden: options.lockedHidden,
+      remember_recipients: options.rememberRecipients,
       ...(isBundle ? { isBundle: true } : {})
     }
   })

@@ -138,6 +138,13 @@
       @endif
       @endif
 
+      /* Footer Colors (optional, see styles/_footer.scss) */
+      @foreach(['background' => 'background-color', 'text' => 'text-color', 'link' => 'link-color', 'linkHover' => 'link-color-hover'] as $key => $variable)
+      @if(!empty($theme->theme->footer->{$key}))
+      --footer-{{ $variable }}: {{ $theme->theme->footer->{$key} }};
+      @endif
+      @endforeach
+
       /* Label Colors */
       @if(isset($theme->theme->label))
       --label-text-color: {{ $theme->theme->label->text ?? 'rgb(34, 34, 34)' }};

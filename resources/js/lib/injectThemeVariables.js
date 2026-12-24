@@ -178,6 +178,15 @@ const injectThemeVariables = (location, theme) => {
       set('--panel-section-text-color-alt', theme?.panel?.section?.alt?.text)
     }
 
+    // Footer: the "Powered by" line sits on the background, so a theme can give
+    // it colours of its own. Always set them, so a previewed theme without any
+    // doesn't keep the last theme's ('initial' uses the fallback in _footer.scss).
+    const footer = theme?.footer
+    injectionPoint.style.setProperty('--footer-background-color', footer?.background || 'initial')
+    injectionPoint.style.setProperty('--footer-text-color', footer?.text || 'initial')
+    injectionPoint.style.setProperty('--footer-link-color', footer?.link || 'initial')
+    injectionPoint.style.setProperty('--footer-link-color-hover', footer?.linkHover || 'initial')
+
     // Tabs
     if (theme?.tabs) {
       set('--tabs-bar-background-color', theme?.tabs?.bar?.background)

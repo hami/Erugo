@@ -902,7 +902,8 @@
       "requestDeletion": "Impossibile richiedere l’eliminazione della condivisione",
       "undoDeletion": "Impossibile annullare la richiesta di eliminazione della condivisione",
       "removeEntry": "Impossibile rimuovere la voce della condivisione",
-      "deleteImmediately": "Impossibile eliminare la condivisione"
+      "deleteImmediately": "Impossibile eliminare la condivisione",
+      "shareDownload": "Impossibile scaricare la condivisione"
     },
     "invite": {
       "message": "Messaggio (facoltativo)"
@@ -928,7 +929,79 @@
       "password": "Condividi la password",
       "password_confirm": "Conferma la password di condivisione",
       "password_protect_description": "I destinatari dovranno usare questa password per scaricare la condivisione. Conservala in un luogo sicuro. Erugo non potrà recuperarla.",
-      "remove_password": "Rimuovi la password"
+      "remove_password": "Rimuovi la password",
+      "locked_hidden": {
+        "label": "Nascosto fino allo sblocco",
+        "files": "L’elenco dei file",
+        "stats": "Il numero di file e la dimensione totale",
+        "message": "Il messaggio ai destinatari",
+        "sender": "Il nome del mittente",
+        "name": "Il nome della condivisione",
+        "help": "La data di scadenza è sempre visibile.",
+        "summary_none": "Niente",
+        "summary_all": "Tutto",
+        "short": {
+          "files": "Elenco file",
+          "stats": "Numero e dimensione",
+          "message": "Messaggio",
+          "sender": "Mittente",
+          "name": "Nome"
+        }
+      },
+      "manage": {
+        "details": "Dettagli",
+        "details_title": "Modifica dettagli",
+        "recipients_tab": "Destinatari ({value})",
+        "access_tab": "Link e password",
+        "name_required": "La condivisione deve avere un nome",
+        "new_password": "Nuova password",
+        "save": "Salva modifiche",
+        "saved": "Condivisione aggiornata",
+        "save_failed": "Impossibile aggiornare la condivisione"
+      },
+      "recipients": {
+        "none": "Nessun destinatario registrato per questa condivisione.",
+        "last_sent": "Ultima email: {date}",
+        "resend": "Invia di nuovo il link via email",
+        "edit": "Modifica destinatario",
+        "remove": "Rimuovi destinatario",
+        "confirm_remove": "Rimuovi",
+        "removed": "{name} rimosso",
+        "sent": "Link inviato a {name}",
+        "add": "Aggiungi destinatario",
+        "added": "{name} aggiunto",
+        "added_sent": "{name} aggiunto e link inviato",
+        "send_now": "Invia subito il link via email",
+        "need_name_email": "Inserisci un nome e un indirizzo email",
+        "invalid_email": "Questo indirizzo email non è valido"
+      },
+      "access": {
+        "mode_link": "Nuovo link",
+        "mode_link_help": "Il link attuale smette di funzionare. La password resta la stessa.",
+        "mode_password": "Cambia password",
+        "mode_set_password": "Imposta una password",
+        "mode_password_help": "Il link resta lo stesso. La password cambia.",
+        "mode_both": "Nuovo link e nuova password",
+        "mode_both_help": "Cambia insieme il link e la password.",
+        "next": "Avanti",
+        "back": "Indietro",
+        "notify_heading": "Avvisare i destinatari?",
+        "notify_all": "{value, plural, one {Invia un’email al destinatario} other {Invia un’email a tutti i # destinatari}}",
+        "notify_some": "Scegli a chi scrivere",
+        "notify_none": "Non inviare email",
+        "include_password": "Includi la nuova password nell’email",
+        "apply_link": "Crea nuovo link",
+        "apply_password": "Cambia password",
+        "apply_both": "Cambia link e password",
+        "done_link": "Nuovo link creato",
+        "done_password": "Password cambiata",
+        "done_both": "Link e password cambiati",
+        "failed": "Impossibile modificare la condivisione",
+        "link_warning": "Il link attuale smette subito di funzionare. Chi ha ancora bisogno dei file dovrà usare il nuovo link.",
+        "done_link_notified": "{value, plural, one {Nuovo link creato e inviato a # destinatario} other {Nuovo link creato e inviato a # destinatari}}",
+        "done_password_notified": "{value, plural, one {Password cambiata e # destinatario avvisato} other {Password cambiata e # destinatari avvisati}}",
+        "done_both_notified": "{value, plural, one {Link e password cambiati e # destinatario avvisato} other {Link e password cambiati e # destinatari avvisati}}"
+      }
     },
     "stats": {
       "downloads": {
@@ -1182,7 +1255,8 @@
         "mail_server": "Server di posta",
         "credentials": "Credenziali",
         "sender": "Mittente",
-        "security": "Sicurezza dell’account"
+        "security": "Sicurezza dell’account",
+        "recipients": "Destinatari"
       },
       "login_message_placeholder": "Accedi per caricare file.",
       "trusted_proxies_hint": "Premi Invio o digita una virgola dopo ogni indirizzo IP o intervallo CIDR. Non usare mai * se Erugo è accessibile direttamente.",
@@ -1369,7 +1443,27 @@
         "hex8": "Esadecimale (8 caratteri)",
         "custom": "Personalizzato"
       },
-      "file_replacement": "Sostituzione dei file"
+      "file_replacement": "Sostituzione dei file",
+      "admin_download_expired_enabled": "Consenti agli amministratori di scaricare le condivisioni scadute",
+      "admin_download_expired_enabled_description": "Gli amministratori possono scaricare qualsiasi condivisione i cui file non siano ancora stati eliminati, anche scaduta, esaurita o protetta da password. Questi download non contano per il limite.",
+      "owner_download_expired_enabled": "Consenti agli utenti di scaricare le proprie condivisioni scadute",
+      "owner_download_expired_enabled_description": "Gli utenti possono scaricare le proprie condivisioni fino all’eliminazione dei file, anche dopo la scadenza o l’esaurimento dei download. Nemmeno questi download vengono contati.",
+      "locked_hidden_defaults": "Nascosto nelle condivisioni bloccate",
+      "locked_hidden_defaults_description": "Che cosa nasconde una condivisione protetta finché non si inserisce la password. Sono le scelte iniziali per le nuove condivisioni e si possono cambiare per ognuna.",
+      "remember_recipients_default": "Ricorda i destinatari delle nuove condivisioni",
+      "remember_recipients_default_description": "Conserva i destinatari nella condivisione, per inviare di nuovo il link o avvisarli se il link o la password cambiano. Si può disattivare durante il caricamento. Il link viene comunque inviato una volta.",
+      "recipient_suggestions_enabled": "Suggerisci i destinatari precedenti",
+      "recipient_suggestions_enabled_description": "Quando si aggiunge un destinatario, propone le persone a cui l’utente ha già inviato condivisioni. Ognuno vede solo i propri contatti.",
+      "password_in_email_allowed": "Consenti nuove password nelle email",
+      "password_in_email_allowed_description": "Permette di includere la nuova password di una condivisione nell’email che ne annuncia il cambio. Disattiva se le password vanno comunicate solo in altro modo.",
+      "forget_recipient": "Dimentica un destinatario",
+      "forget_recipient_description": "Rimuove un indirizzo email dai destinatari di tutte le condivisioni, per esempio se qualcuno chiede di essere dimenticato. Le email già inviate non si possono richiamare. I destinatari vengono rimossi anche quando i file di una condivisione vengono eliminati.",
+      "forget_recipient_button": "Dimentica",
+      "forget_recipient_confirm": "Rimuovere {email} dai destinatari di tutte le condivisioni? L’operazione è irreversibile.",
+      "auth_provider_config_team_id": "ID team",
+      "auth_provider_config_key_id": "ID chiave",
+      "auth_provider_config_private_key": "Chiave privata (contenuto del file .p8)",
+      "forget_recipient_done": "{value, plural, =0 {{email} non era in nessuna condivisione} one {{email} rimosso da # condivisione} other {{email} rimosso da # condivisioni}}"
     },
     "system_auth_provider_info_link": "Informazioni su {name}",
     "table": {
@@ -1884,7 +1978,8 @@
     "pause": "Sospendi caricamento",
     "resume": "Riprendi caricamento",
     "size_exceeded": "Questa condivisione supera il limite di {limit}.",
-    "upload_failed": "Caricamento non riuscito. {reason}"
+    "upload_failed": "Caricamento non riuscito. {reason}",
+    "remember_recipients": "Ricorda i destinatari di questa condivisione"
   },
   "uploading": {
     "files": "{value, plural, one {Caricamento di # file} other {Caricamento di # file}}"
@@ -2086,5 +2181,6 @@
       "registering": "Creazione dell’account…",
       "register_join": "Crea un account e partecipa"
     }
-  }
+  },
+  "Share Access Changed": "Accesso alla condivisione modificato"
 }

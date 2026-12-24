@@ -902,7 +902,8 @@
       "requestDeletion": "Impossible de demander la suppression du partage",
       "undoDeletion": "Impossible d’annuler la demande de suppression du partage",
       "removeEntry": "Impossible de supprimer l’entrée de partage",
-      "deleteImmediately": "Impossible de supprimer le partage"
+      "deleteImmediately": "Impossible de supprimer le partage",
+      "shareDownload": "Impossible de télécharger le partage"
     },
     "invite": {
       "message": "Message (facultatif)"
@@ -928,7 +929,79 @@
       "password": "Mot de passe du partage",
       "password_confirm": "Confirmer le mot de passe du partage",
       "password_protect_description": "Les destinataires auront besoin de ce mot de passe pour télécharger le partage. Conservez-le en lieu sûr. Erugo ne pourra pas le récupérer.",
-      "remove_password": "Supprimer le mot de passe"
+      "remove_password": "Supprimer le mot de passe",
+      "locked_hidden": {
+        "label": "Masqué avant déverrouillage",
+        "files": "La liste des fichiers",
+        "stats": "Le nombre de fichiers et la taille totale",
+        "message": "Le message aux destinataires",
+        "sender": "Le nom de l’expéditeur",
+        "name": "Le nom du partage",
+        "help": "La date d’expiration est toujours visible.",
+        "summary_none": "Rien",
+        "summary_all": "Tout",
+        "short": {
+          "files": "Liste des fichiers",
+          "stats": "Nombre et taille",
+          "message": "Message",
+          "sender": "Expéditeur",
+          "name": "Nom"
+        }
+      },
+      "manage": {
+        "details": "Détails",
+        "details_title": "Modifier les détails",
+        "recipients_tab": "Destinataires ({value})",
+        "access_tab": "Lien et mot de passe",
+        "name_required": "Le partage doit avoir un nom",
+        "new_password": "Nouveau mot de passe",
+        "save": "Enregistrer les modifications",
+        "saved": "Partage mis à jour",
+        "save_failed": "Impossible de mettre à jour le partage"
+      },
+      "recipients": {
+        "none": "Aucun destinataire n’est enregistré pour ce partage.",
+        "last_sent": "Dernier e-mail : {date}",
+        "resend": "Renvoyer le lien par e-mail",
+        "edit": "Modifier le destinataire",
+        "remove": "Supprimer le destinataire",
+        "confirm_remove": "Supprimer",
+        "removed": "{name} supprimé",
+        "sent": "Lien envoyé à {name}",
+        "add": "Ajouter un destinataire",
+        "added": "{name} ajouté",
+        "added_sent": "{name} ajouté et lien envoyé",
+        "send_now": "Envoyer le lien par e-mail maintenant",
+        "need_name_email": "Saisissez un nom et une adresse e-mail",
+        "invalid_email": "Cette adresse e-mail n’est pas valide"
+      },
+      "access": {
+        "mode_link": "Nouveau lien",
+        "mode_link_help": "Le lien actuel cesse de fonctionner. Le mot de passe reste le même.",
+        "mode_password": "Changer le mot de passe",
+        "mode_set_password": "Définir un mot de passe",
+        "mode_password_help": "Le lien reste le même. Le mot de passe change.",
+        "mode_both": "Nouveau lien et mot de passe",
+        "mode_both_help": "Changer le lien et le mot de passe ensemble.",
+        "next": "Suivant",
+        "back": "Retour",
+        "notify_heading": "Prévenir les destinataires ?",
+        "notify_all": "{value, plural, one {Envoyer un e-mail au destinataire} other {Envoyer un e-mail aux # destinataires}}",
+        "notify_some": "Choisir à qui écrire",
+        "notify_none": "N’envoyer aucun e-mail",
+        "include_password": "Inclure le nouveau mot de passe dans l’e-mail",
+        "apply_link": "Créer un nouveau lien",
+        "apply_password": "Changer le mot de passe",
+        "apply_both": "Changer le lien et le mot de passe",
+        "done_link": "Nouveau lien créé",
+        "done_password": "Mot de passe modifié",
+        "done_both": "Lien et mot de passe modifiés",
+        "failed": "Impossible de modifier le partage",
+        "link_warning": "Le lien actuel cesse de fonctionner immédiatement. Toute personne ayant encore besoin des fichiers devra utiliser le nouveau lien.",
+        "done_link_notified": "{value, plural, one {Nouveau lien créé et envoyé à # destinataire} other {Nouveau lien créé et envoyé à # destinataires}}",
+        "done_password_notified": "{value, plural, one {Mot de passe modifié et # destinataire prévenu} other {Mot de passe modifié et # destinataires prévenus}}",
+        "done_both_notified": "{value, plural, one {Lien et mot de passe modifiés et # destinataire prévenu} other {Lien et mot de passe modifiés et # destinataires prévenus}}"
+      }
     },
     "stats": {
       "downloads": {
@@ -1182,7 +1255,8 @@
         "mail_server": "Serveur de messagerie",
         "credentials": "Identifiants",
         "sender": "Expéditeur",
-        "security": "Sécurité du compte"
+        "security": "Sécurité du compte",
+        "recipients": "Destinataires"
       },
       "login_message_placeholder": "Connectez-vous pour envoyer des fichiers.",
       "trusted_proxies_hint": "Appuyez sur Entrée ou tapez une virgule après chaque adresse IP ou plage CIDR. N’utilisez jamais * si Erugo est accessible directement.",
@@ -1369,7 +1443,27 @@
         "hex8": "Hexadécimal (8 caractères)",
         "custom": "Personnalisé"
       },
-      "file_replacement": "Remplacement de fichiers"
+      "file_replacement": "Remplacement de fichiers",
+      "admin_download_expired_enabled": "Autoriser les administrateurs à télécharger les partages expirés",
+      "admin_download_expired_enabled_description": "Les administrateurs peuvent télécharger tout partage dont les fichiers n’ont pas encore été nettoyés, y compris expiré, épuisé ou protégé par mot de passe. Ces téléchargements ne comptent pas dans la limite.",
+      "owner_download_expired_enabled": "Autoriser chacun à télécharger ses propres partages expirés",
+      "owner_download_expired_enabled_description": "Chacun peut télécharger ses propres partages depuis Mes partages jusqu’au nettoyage des fichiers, même après expiration ou une fois la limite atteinte. Ces téléchargements ne comptent pas non plus.",
+      "locked_hidden_defaults": "Masqué sur les partages verrouillés",
+      "locked_hidden_defaults_description": "Ce qu’un partage protégé masque tant que le mot de passe n’est pas saisi. Ce sont les choix par défaut des nouveaux partages. Ils peuvent être modifiés pour chaque partage.",
+      "remember_recipients_default": "Mémoriser les destinataires des nouveaux partages",
+      "remember_recipients_default_description": "Conserve les destinataires avec le partage, pour leur renvoyer le lien ou les prévenir d’un changement de lien ou de mot de passe. L’option peut être décochée lors de l’envoi. Le lien est tout de même envoyé une fois.",
+      "recipient_suggestions_enabled": "Suggérer les destinataires précédents",
+      "recipient_suggestions_enabled_description": "Lors de l’ajout d’un destinataire, propose les personnes à qui l’utilisateur a déjà envoyé des partages. Chacun ne voit que ses propres contacts.",
+      "password_in_email_allowed": "Autoriser les nouveaux mots de passe dans les e-mails",
+      "password_in_email_allowed_description": "Permet d’inclure le nouveau mot de passe d’un partage dans l’e-mail annonçant son changement. Désactivez cette option si les mots de passe doivent toujours être transmis autrement.",
+      "forget_recipient": "Oublier un destinataire",
+      "forget_recipient_description": "Retire une adresse e-mail des destinataires de tous les partages, par exemple si quelqu’un demande à être oublié. Les e-mails déjà envoyés ne peuvent pas être rappelés. Les destinataires sont aussi supprimés lors du nettoyage des fichiers d’un partage.",
+      "forget_recipient_button": "Oublier",
+      "forget_recipient_confirm": "Retirer {email} des destinataires de tous les partages ? Cette action est irréversible.",
+      "auth_provider_config_team_id": "Identifiant d’équipe",
+      "auth_provider_config_key_id": "Identifiant de clé",
+      "auth_provider_config_private_key": "Clé privée (contenu du fichier .p8)",
+      "forget_recipient_done": "{value, plural, =0 {{email} ne figurait sur aucun partage} one {{email} retiré de # partage} other {{email} retiré de # partages}}"
     },
     "system_auth_provider_info_link": "À propos de {name}",
     "table": {
@@ -1884,7 +1978,8 @@
     "pause": "Suspendre l’envoi",
     "resume": "Reprendre l’envoi",
     "size_exceeded": "Ce partage dépasse la limite de {limit}.",
-    "upload_failed": "Échec de l’envoi. {reason}"
+    "upload_failed": "Échec de l’envoi. {reason}",
+    "remember_recipients": "Mémoriser les destinataires de ce partage"
   },
   "uploading": {
     "files": "{value, plural, one {Envoi de # fichier} other {Envoi de # fichiers}}"
@@ -2086,5 +2181,6 @@
       "registering": "Création du compte…",
       "register_join": "Créer un compte et rejoindre"
     }
-  }
+  },
+  "Share Access Changed": "Accès au partage modifié"
 }

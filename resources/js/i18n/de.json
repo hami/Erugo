@@ -1052,7 +1052,8 @@
       "requestDeletion": "Löschung der Freigabe konnte nicht beantragt werden",
       "undoDeletion": "Löschantrag für die Freigabe konnte nicht zurückgezogen werden",
       "removeEntry": "Freigabeeintrag konnte nicht entfernt werden",
-      "deleteImmediately": "Freigabe konnte nicht gelöscht werden"
+      "deleteImmediately": "Freigabe konnte nicht gelöscht werden",
+      "shareDownload": "Freigabe konnte nicht heruntergeladen werden"
     },
     "invite": {
       "message": "Nachricht (optional)"
@@ -1122,7 +1123,79 @@
       "password": "Freigabepasswort",
       "password_confirm": "Freigabepasswort bestätigen",
       "password_protect_description": "Empfänger benötigen dieses Passwort zum Herunterladen der Freigabe. Bewahren Sie es sicher auf. Erugo kann es später nicht wiederherstellen.",
-      "remove_password": "Passwort entfernen"
+      "remove_password": "Passwort entfernen",
+      "locked_hidden": {
+        "label": "Bis zum Entsperren verborgen",
+        "files": "Die Dateiliste",
+        "stats": "Anzahl und Gesamtgröße der Dateien",
+        "message": "Die Nachricht an die Empfänger",
+        "sender": "Der Name des Absenders",
+        "name": "Der Name der Freigabe",
+        "help": "Das Ablaufdatum ist immer sichtbar.",
+        "summary_none": "Nichts",
+        "summary_all": "Alles",
+        "short": {
+          "files": "Dateiliste",
+          "stats": "Anzahl und Größe",
+          "message": "Nachricht",
+          "sender": "Absender",
+          "name": "Name"
+        }
+      },
+      "manage": {
+        "details": "Details",
+        "details_title": "Details bearbeiten",
+        "recipients_tab": "Empfänger ({value})",
+        "access_tab": "Link und Passwort",
+        "name_required": "Die Freigabe braucht einen Namen",
+        "new_password": "Neues Passwort",
+        "save": "Änderungen speichern",
+        "saved": "Freigabe aktualisiert",
+        "save_failed": "Freigabe konnte nicht aktualisiert werden"
+      },
+      "recipients": {
+        "none": "Für diese Freigabe sind keine Empfänger gespeichert.",
+        "last_sent": "Zuletzt per E-Mail gesendet: {date}",
+        "resend": "Link erneut per E-Mail senden",
+        "edit": "Empfänger bearbeiten",
+        "remove": "Empfänger entfernen",
+        "confirm_remove": "Entfernen",
+        "removed": "{name} entfernt",
+        "sent": "Link an {name} gesendet",
+        "add": "Empfänger hinzufügen",
+        "added": "{name} hinzugefügt",
+        "added_sent": "{name} hinzugefügt und Link gesendet",
+        "send_now": "Link jetzt per E-Mail senden",
+        "need_name_email": "Geben Sie einen Namen und eine E-Mail-Adresse ein",
+        "invalid_email": "Diese E-Mail-Adresse ist ungültig"
+      },
+      "access": {
+        "mode_link": "Neuer Link",
+        "mode_link_help": "Der aktuelle Link funktioniert nicht mehr. Das Passwort bleibt gleich.",
+        "mode_password": "Passwort ändern",
+        "mode_set_password": "Passwort festlegen",
+        "mode_password_help": "Der Link bleibt gleich. Das Passwort ändert sich.",
+        "mode_both": "Neuer Link und neues Passwort",
+        "mode_both_help": "Link und Passwort gemeinsam ändern.",
+        "next": "Weiter",
+        "back": "Zurück",
+        "notify_heading": "Empfänger informieren?",
+        "notify_all": "{value, plural, one {E-Mail an den Empfänger senden} other {E-Mail an alle # Empfänger senden}}",
+        "notify_some": "Empfänger der E-Mail auswählen",
+        "notify_none": "Keine E-Mail senden",
+        "include_password": "Neues Passwort in die E-Mail aufnehmen",
+        "apply_link": "Neuen Link erstellen",
+        "apply_password": "Passwort ändern",
+        "apply_both": "Link und Passwort ändern",
+        "done_link": "Neuer Link erstellt",
+        "done_password": "Passwort geändert",
+        "done_both": "Link und Passwort geändert",
+        "failed": "Freigabe konnte nicht geändert werden",
+        "link_warning": "Der aktuelle Link funktioniert sofort nicht mehr. Wer die Dateien noch braucht, benötigt den neuen Link.",
+        "done_link_notified": "{value, plural, one {Neuer Link erstellt und an # Empfänger gesendet} other {Neuer Link erstellt und an # Empfänger gesendet}}",
+        "done_password_notified": "{value, plural, one {Passwort geändert und # Empfänger informiert} other {Passwort geändert und # Empfänger informiert}}",
+        "done_both_notified": "{value, plural, one {Link und Passwort geändert und # Empfänger informiert} other {Link und Passwort geändert und # Empfänger informiert}}"
+      }
     },
     "stats": {
       "downloads": {
@@ -1376,7 +1449,8 @@
         "mail_server": "Mailserver",
         "credentials": "Zugangsdaten",
         "sender": "Absender",
-        "security": "Kontosicherheit"
+        "security": "Kontosicherheit",
+        "recipients": "Empfänger"
       },
       "login_message_placeholder": "Melden Sie sich an, um Dateien hochzuladen.",
       "trusted_proxies_hint": "Drücken Sie nach jeder IP-Adresse oder jedem CIDR-Bereich die Eingabetaste oder geben Sie ein Komma ein. Verwenden Sie niemals *, wenn Besucher Erugo direkt erreichen können.",
@@ -1563,7 +1637,27 @@
       "login_page_mode_providers_only": "Nur Anmeldeanbieter und Passkeys",
       "login_page_mode_providers_first": "Anmeldeanbieter und Passkeys, mit einer Schaltfläche „Mit E-Mail anmelden“",
       "login_page_mode_help": "Ist kein Anmeldeanbieter und keine Passkey-Anmeldung aktiv, wird das E-Mail-Formular immer angezeigt. Mit ?login=email in der Adresse erscheint das E-Mail-Formular unabhängig von dieser Einstellung.",
-      "login_page_description": "Wenn sich alle über einen Anbieter wie Microsoft oder Google anmelden, können Sie das Formular für E-Mail und Passwort ausblenden oder erst nach einem Klick anzeigen. Das gilt auch für die Schaltfläche „Konto erstellen“. Diese Einstellung ändert nur die Anmeldeseite. Wer ein Passwort hat, kann es weiterhin verwenden. Auch die mobile App nutzt weiterhin die Anmeldung mit Passwort."
+      "login_page_description": "Wenn sich alle über einen Anbieter wie Microsoft oder Google anmelden, können Sie das Formular für E-Mail und Passwort ausblenden oder erst nach einem Klick anzeigen. Das gilt auch für die Schaltfläche „Konto erstellen“. Diese Einstellung ändert nur die Anmeldeseite. Wer ein Passwort hat, kann es weiterhin verwenden. Auch die mobile App nutzt weiterhin die Anmeldung mit Passwort.",
+      "admin_download_expired_enabled": "Administratoren dürfen abgelaufene Freigaben herunterladen",
+      "admin_download_expired_enabled_description": "Administratoren können jede Freigabe herunterladen, deren Dateien noch nicht bereinigt wurden, auch abgelaufene, ausgeschöpfte und passwortgeschützte. Diese Downloads zählen nicht zum Downloadlimit.",
+      "owner_download_expired_enabled": "Benutzer dürfen eigene abgelaufene Freigaben herunterladen",
+      "owner_download_expired_enabled_description": "Benutzer können eigene Freigaben unter „Meine Freigaben“ herunterladen, bis die Dateien bereinigt werden, auch nach Ablauf oder Erreichen des Downloadlimits. Auch diese Downloads zählen nicht mit.",
+      "locked_hidden_defaults": "Bei gesperrten Freigaben verborgen",
+      "locked_hidden_defaults_description": "Was eine passwortgeschützte Freigabe verbirgt, bis das Passwort eingegeben wird. Dies sind die Vorgaben für neue Freigaben. Sie lassen sich für jede Freigabe ändern.",
+      "remember_recipients_default": "Empfänger bei neuen Freigaben speichern",
+      "remember_recipients_default_description": "Speichert die Empfänger bei der Freigabe, damit ihnen der Link erneut gesendet oder eine Änderung von Link oder Passwort mitgeteilt werden kann. Beim Hochladen lässt sich dies abwählen. Der Link wird trotzdem einmal gesendet.",
+      "recipient_suggestions_enabled": "Frühere Empfänger vorschlagen",
+      "recipient_suggestions_enabled_description": "Schlägt beim Hinzufügen eines Empfängers Personen vor, denen der Benutzer bereits Freigaben gesendet hat. Jeder Benutzer sieht nur seine eigenen Kontakte.",
+      "password_in_email_allowed": "Neue Passwörter in E-Mails erlauben",
+      "password_in_email_allowed_description": "Erlaubt es, das neue Passwort einer Freigabe in die E-Mail über die Änderung aufzunehmen. Schalten Sie dies aus, wenn Passwörter nur auf anderem Weg weitergegeben werden sollen.",
+      "forget_recipient": "Empfänger vergessen",
+      "forget_recipient_description": "Entfernt eine E-Mail-Adresse aus den Empfängern aller Freigaben, etwa wenn jemand vergessen werden möchte. Bereits gesendete E-Mails lassen sich nicht zurückholen. Empfänger werden auch entfernt, wenn die Dateien einer Freigabe bereinigt werden.",
+      "forget_recipient_button": "Vergessen",
+      "forget_recipient_confirm": "{email} aus den Empfängern aller Freigaben entfernen? Dies kann nicht rückgängig gemacht werden.",
+      "auth_provider_config_team_id": "Team-ID",
+      "auth_provider_config_key_id": "Schlüssel-ID",
+      "auth_provider_config_private_key": "Privater Schlüssel (Inhalt der .p8-Datei)",
+      "forget_recipient_done": "{value, plural, =0 {{email} war bei keiner Freigabe eingetragen} one {{email} aus # Freigabe entfernt} other {{email} aus # Freigaben entfernt}}"
     },
     "system_auth_provider_info_link": "Über {name}",
     "table": {
@@ -2034,7 +2128,8 @@
     "pause": "Upload pausieren",
     "resume": "Upload fortsetzen",
     "size_exceeded": "Diese Freigabe überschreitet die Größenbeschränkung von {limit}.",
-    "upload_failed": "Upload fehlgeschlagen. {reason}"
+    "upload_failed": "Upload fehlgeschlagen. {reason}",
+    "remember_recipients": "Empfänger bei dieser Freigabe speichern"
   },
   "uploading": {
     "files": "{value, plural, one {# Datei wird hochgeladen} other {# Dateien werden hochgeladen}}"
@@ -2086,5 +2181,6 @@
       "expired_on": "Abgelaufen am {date}",
       "open": "Freigabeseite öffnen"
     }
-  }
+  },
+  "Share Access Changed": "Zugang zur Freigabe geändert"
 }

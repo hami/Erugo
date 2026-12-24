@@ -1052,7 +1052,8 @@
       "requestDeletion": "Não foi possível pedir a eliminação da partilha",
       "undoDeletion": "Não foi possível cancelar o pedido de eliminação da partilha",
       "removeEntry": "Não foi possível remover o registo da partilha",
-      "deleteImmediately": "Não foi possível eliminar a partilha"
+      "deleteImmediately": "Não foi possível eliminar a partilha",
+      "shareDownload": "Não foi possível transferir a partilha"
     },
     "invite": {
       "message": "Mensagem (opcional)"
@@ -1122,7 +1123,79 @@
       "password": "Palavra-passe da partilha",
       "password_confirm": "Confirmar palavra-passe da partilha",
       "password_protect_description": "Os destinatários precisam desta palavra-passe para descarregar a partilha. Guarde uma cópia num local seguro. O Erugo não poderá recuperá-la mais tarde.",
-      "remove_password": "Remover palavra-passe"
+      "remove_password": "Remover palavra-passe",
+      "locked_hidden": {
+        "label": "Oculto até desbloquear",
+        "files": "A lista de ficheiros",
+        "stats": "O número de ficheiros e o tamanho total",
+        "message": "A mensagem para os destinatários",
+        "sender": "O nome do remetente",
+        "name": "O nome da partilha",
+        "help": "A data de validade está sempre visível.",
+        "summary_none": "Nada",
+        "summary_all": "Tudo",
+        "short": {
+          "files": "Lista de ficheiros",
+          "stats": "Número e tamanho",
+          "message": "Mensagem",
+          "sender": "Remetente",
+          "name": "Nome"
+        }
+      },
+      "manage": {
+        "details": "Detalhes",
+        "details_title": "Editar detalhes",
+        "recipients_tab": "Destinatários ({value})",
+        "access_tab": "Ligação e palavra-passe",
+        "name_required": "A partilha precisa de um nome",
+        "new_password": "Nova palavra-passe",
+        "save": "Guardar alterações",
+        "saved": "Partilha atualizada",
+        "save_failed": "Não foi possível atualizar a partilha"
+      },
+      "recipients": {
+        "none": "Não há destinatários registados para esta partilha.",
+        "last_sent": "Último e-mail: {date}",
+        "resend": "Enviar a ligação novamente por e-mail",
+        "edit": "Editar destinatário",
+        "remove": "Remover destinatário",
+        "confirm_remove": "Remover",
+        "removed": "{name} removido",
+        "sent": "Ligação enviada para {name}",
+        "add": "Adicionar destinatário",
+        "added": "{name} adicionado",
+        "added_sent": "{name} adicionado e ligação enviada",
+        "send_now": "Enviar já a ligação por e-mail",
+        "need_name_email": "Introduza um nome e um endereço de e-mail",
+        "invalid_email": "Este endereço de e-mail não é válido"
+      },
+      "access": {
+        "mode_link": "Nova ligação",
+        "mode_link_help": "A ligação atual deixa de funcionar. A palavra-passe mantém-se.",
+        "mode_password": "Alterar palavra-passe",
+        "mode_set_password": "Definir uma palavra-passe",
+        "mode_password_help": "A ligação mantém-se. A palavra-passe muda.",
+        "mode_both": "Nova ligação e palavra-passe",
+        "mode_both_help": "Alterar a ligação e a palavra-passe em conjunto.",
+        "next": "Seguinte",
+        "back": "Voltar",
+        "notify_heading": "Avisar os destinatários?",
+        "notify_all": "{value, plural, one {Enviar e-mail ao destinatário} other {Enviar e-mail aos # destinatários}}",
+        "notify_some": "Escolher a quem enviar",
+        "notify_none": "Não enviar e-mails",
+        "include_password": "Incluir a nova palavra-passe no e-mail",
+        "apply_link": "Criar nova ligação",
+        "apply_password": "Alterar palavra-passe",
+        "apply_both": "Alterar ligação e palavra-passe",
+        "done_link": "Nova ligação criada",
+        "done_password": "Palavra-passe alterada",
+        "done_both": "Ligação e palavra-passe alteradas",
+        "failed": "Não foi possível alterar a partilha",
+        "link_warning": "A ligação atual deixa de funcionar imediatamente. Quem ainda precisar dos ficheiros terá de usar a nova ligação.",
+        "done_link_notified": "{value, plural, one {Nova ligação criada e enviada a # destinatário} other {Nova ligação criada e enviada a # destinatários}}",
+        "done_password_notified": "{value, plural, one {Palavra-passe alterada e # destinatário avisado} other {Palavra-passe alterada e # destinatários avisados}}",
+        "done_both_notified": "{value, plural, one {Ligação e palavra-passe alteradas e # destinatário avisado} other {Ligação e palavra-passe alteradas e # destinatários avisados}}"
+      }
     },
     "stats": {
       "downloads": {
@@ -1376,7 +1449,8 @@
         "mail_server": "Servidor de correio",
         "credentials": "Credenciais",
         "sender": "Remetente",
-        "security": "Segurança da conta"
+        "security": "Segurança da conta",
+        "recipients": "Destinatários"
       },
       "login_message_placeholder": "Inicie sessão para carregar ficheiros.",
       "trusted_proxies_hint": "Prima Enter ou escreva uma vírgula após cada endereço IP ou intervalo CIDR. Nunca use * se os visitantes puderem aceder diretamente ao Erugo.",
@@ -1563,7 +1637,27 @@
       "login_page_mode_providers_only": "Apenas fornecedores de autenticação e chaves de acesso",
       "login_page_mode_providers_first": "Fornecedores de autenticação e chaves de acesso, com o botão «Iniciar sessão com e-mail»",
       "login_page_mode_help": "Se não tiver ativado nenhum fornecedor de autenticação nem o início de sessão com chave de acesso, o formulário de e-mail é sempre apresentado. Acrescente ?login=email ao endereço para abrir o formulário de e-mail independentemente desta definição.",
-      "login_page_description": "Se todos iniciarem sessão através de um fornecedor de autenticação como a Microsoft ou a Google, pode ocultar o formulário de e-mail e palavra-passe ou mostrá-lo apenas ao clicar num botão. A mesma opção aplica-se ao botão «Criar conta». Só muda a apresentação da página. Quem tiver uma palavra-passe pode continuar a utilizá-la para iniciar sessão e a aplicação móvel continua a pedir uma palavra-passe."
+      "login_page_description": "Se todos iniciarem sessão através de um fornecedor de autenticação como a Microsoft ou a Google, pode ocultar o formulário de e-mail e palavra-passe ou mostrá-lo apenas ao clicar num botão. A mesma opção aplica-se ao botão «Criar conta». Só muda a apresentação da página. Quem tiver uma palavra-passe pode continuar a utilizá-la para iniciar sessão e a aplicação móvel continua a pedir uma palavra-passe.",
+      "admin_download_expired_enabled": "Permitir que os administradores transfiram partilhas expiradas",
+      "admin_download_expired_enabled_description": "Os administradores podem transferir qualquer partilha cujos ficheiros ainda não tenham sido limpos, incluindo as expiradas, esgotadas e protegidas por palavra-passe. Estas transferências não contam para o limite.",
+      "owner_download_expired_enabled": "Permitir que cada pessoa transfira as suas partilhas expiradas",
+      "owner_download_expired_enabled_description": "Cada pessoa pode transferir as suas partilhas até os ficheiros serem limpos, mesmo depois de expirarem ou esgotarem as transferências. Estas transferências também não contam.",
+      "locked_hidden_defaults": "Oculto em partilhas bloqueadas",
+      "locked_hidden_defaults_description": "O que uma partilha protegida oculta até ser introduzida a palavra-passe. São as escolhas iniciais das novas partilhas e podem ser alteradas em cada uma.",
+      "remember_recipients_default": "Memorizar os destinatários das novas partilhas",
+      "remember_recipients_default_description": "Guarda os destinatários na partilha, para lhes reenviar a ligação ou avisar quando a ligação ou a palavra-passe mudar. Pode ser desmarcado ao carregar. A ligação continua a ser enviada uma vez.",
+      "recipient_suggestions_enabled": "Sugerir destinatários anteriores",
+      "recipient_suggestions_enabled_description": "Ao adicionar um destinatário, sugere pessoas a quem o utilizador já enviou partilhas. Cada um vê apenas os seus contactos.",
+      "password_in_email_allowed": "Permitir novas palavras-passe nos e-mails",
+      "password_in_email_allowed_description": "Permite incluir a nova palavra-passe de uma partilha no e-mail que avisa da alteração. Desative se as palavras-passe só devem ser comunicadas por outra via.",
+      "forget_recipient": "Esquecer um destinatário",
+      "forget_recipient_description": "Remove um endereço de e-mail dos destinatários de todas as partilhas, por exemplo quando alguém pede para ser esquecido. Os e-mails já enviados não podem ser recuperados. Os destinatários também são removidos quando os ficheiros de uma partilha são limpos.",
+      "forget_recipient_button": "Esquecer",
+      "forget_recipient_confirm": "Remover {email} dos destinatários de todas as partilhas? Não é possível anular.",
+      "auth_provider_config_team_id": "ID da equipa",
+      "auth_provider_config_key_id": "ID da chave",
+      "auth_provider_config_private_key": "Chave privada (conteúdo do ficheiro .p8)",
+      "forget_recipient_done": "{value, plural, =0 {{email} não constava de nenhuma partilha} one {{email} removido de # partilha} other {{email} removido de # partilhas}}"
     },
     "system_auth_provider_info_link": "Sobre {name}",
     "table": {
@@ -2034,7 +2128,8 @@
     "pause": "Colocar em pausa",
     "resume": "Retomar carregamento",
     "size_exceeded": "Esta partilha excede o limite de {limit}.",
-    "upload_failed": "Falha no carregamento. {reason}"
+    "upload_failed": "Falha no carregamento. {reason}",
+    "remember_recipients": "Memorizar os destinatários desta partilha"
   },
   "uploading": {
     "files": "{value, plural, one {A carregar # ficheiro} other {A carregar # ficheiros}}"
@@ -2086,5 +2181,6 @@
       "expired_on": "Expirou a {date}",
       "open": "Abrir a página da partilha"
     }
-  }
+  },
+  "Share Access Changed": "Acesso à partilha alterado"
 }

@@ -25,8 +25,9 @@ import {
 import { generatePassword, niceFileSize, niceTime, simpleUUID } from '../utils'
 import { getHealth, getMyProfile, uploadFilesInChunks, uploadFilesToShare, logout } from '../api'
 import Recipient from './recipient.vue'
+import LockedHiddenOptions from './lockedHiddenOptions.vue'
 import { uploadController } from '../store'
-import { domData } from '../domData'
+import { domData, defaultLockedHidden } from '../domData'
 import { useTranslate } from '@tolgee/vue'
 import { useToast } from 'vue-toastification'
 import { store, emitter } from '../store'
@@ -136,6 +137,8 @@ const shareFormPasswordConfirm = ref('')
 
 const sharePassword = ref('')
 const sharePasswordConfirm = ref('')
+const shareLockedHidden = ref(defaultLockedHidden())
+const shareRememberRecipients = ref(domData().remember_recipients_default !== false)
 
 const passwordFormErrors = ref({
   password: null,
@@ -463,7 +466,8 @@ const startUpload = (uploadId, onProgress, onComplete, onError) => {
     sharePasswordConfirm.value,
     onProgress,
     onComplete,
-    onError
+    onError,
+    { lockedHidden: shareLockedHidden.value, rememberRecipients: shareRememberRecipients.value }
   )
 }
 
@@ -864,6 +868,10 @@ const fileTree = computed(() => filesByDirectory(uploadBasket.value))
         </template>
       </div>
     </div>
+    <div class="checkbox-container remember-recipients" v-if="!store.isGuest() && !addingToShare && recipients.length > 0">
+      <input type="checkbox" id="share_remember_recipients" v-model="shareRememberRecipients" />
+      <label for="share_remember_recipients">{{ $t('uploader.remember_recipients') }}</label>
+    </div>
 
     <div class="input-container mb-0">
       <input
@@ -1074,6 +1082,7 @@ const fileTree = computed(() => filesByDirectory(uploadBasket.value))
           <LockOpen aria-hidden="true" />{{ $t('settings.share.remove_password') }}
         </button>
       </div>
+      <LockedHiddenOptions v-model="shareLockedHidden" id-prefix="share_locked_hidden" />
     </form>
     <template #footer-end>
       <button type="submit" form="share-password-form">
@@ -1359,5 +1368,17 @@ const fileTree = computed(() => filesByDirectory(uploadBasket.value))
     display: flex;
     gap: 10px;
   }
+}
+
+// Its own row under the recipients, shown once there is one. The shared style keeps a
+// second grid row for help text, which this has none of.
+.remember-recipients {
+  width: auto;
+  grid-template-rows: auto;
+  margin: 0 10px 10px;
+  padding: 0 10px;
+
+  label { font-size: 13px; }
+  label::before { flex-shrink: 0; }
 }
 </style>

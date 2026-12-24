@@ -1052,7 +1052,8 @@
       "requestDeletion": "Kan de verwijdering van de deellink niet aanvragen",
       "undoDeletion": "Kan het verzoek om de deellink te verwijderen niet intrekken",
       "removeEntry": "Kan de vermelding niet verwijderen",
-      "deleteImmediately": "Kan de deellink niet verwijderen"
+      "deleteImmediately": "Kan de deellink niet verwijderen",
+      "shareDownload": "Kan de deellink niet downloaden"
     },
     "invite": {
       "message": "Bericht (optioneel)"
@@ -1122,7 +1123,79 @@
       "password": "Wachtwoord voor de deellink",
       "password_confirm": "Wachtwoord voor de deellink bevestigen",
       "password_protect_description": "Ontvangers hebben dit wachtwoord nodig om de bestanden te downloaden. Bewaar het op een veilige plek. Erugo kan het later niet herstellen.",
-      "remove_password": "Wachtwoord verwijderen"
+      "remove_password": "Wachtwoord verwijderen",
+      "locked_hidden": {
+        "label": "Verborgen tot ontgrendeling",
+        "files": "De bestandslijst",
+        "stats": "Het aantal bestanden en de totale grootte",
+        "message": "Het bericht aan ontvangers",
+        "sender": "De naam van de afzender",
+        "name": "De naam van de deellink",
+        "help": "De vervaldatum is altijd zichtbaar.",
+        "summary_none": "Niets",
+        "summary_all": "Alles",
+        "short": {
+          "files": "Bestandslijst",
+          "stats": "Aantal en grootte",
+          "message": "Bericht",
+          "sender": "Afzender",
+          "name": "Naam"
+        }
+      },
+      "manage": {
+        "details": "Details",
+        "details_title": "Details bewerken",
+        "recipients_tab": "Ontvangers ({value})",
+        "access_tab": "Link en wachtwoord",
+        "name_required": "De deellink heeft een naam nodig",
+        "new_password": "Nieuw wachtwoord",
+        "save": "Wijzigingen opslaan",
+        "saved": "Deellink bijgewerkt",
+        "save_failed": "Kan de deellink niet bijwerken"
+      },
+      "recipients": {
+        "none": "Er zijn geen ontvangers opgeslagen voor deze deellink.",
+        "last_sent": "Laatst gemaild: {date}",
+        "resend": "Link opnieuw mailen",
+        "edit": "Ontvanger bewerken",
+        "remove": "Ontvanger verwijderen",
+        "confirm_remove": "Verwijderen",
+        "removed": "{name} verwijderd",
+        "sent": "Link verzonden naar {name}",
+        "add": "Ontvanger toevoegen",
+        "added": "{name} toegevoegd",
+        "added_sent": "{name} toegevoegd en link verzonden",
+        "send_now": "Link nu mailen",
+        "need_name_email": "Voer een naam en een e-mailadres in",
+        "invalid_email": "Dit e-mailadres is niet geldig"
+      },
+      "access": {
+        "mode_link": "Nieuwe link",
+        "mode_link_help": "De huidige link werkt niet meer. Het wachtwoord blijft hetzelfde.",
+        "mode_password": "Wachtwoord wijzigen",
+        "mode_set_password": "Wachtwoord instellen",
+        "mode_password_help": "De link blijft hetzelfde. Het wachtwoord verandert.",
+        "mode_both": "Nieuwe link en nieuw wachtwoord",
+        "mode_both_help": "Wijzig de link en het wachtwoord tegelijk.",
+        "next": "Volgende",
+        "back": "Terug",
+        "notify_heading": "Ontvangers informeren?",
+        "notify_all": "{value, plural, one {De ontvanger mailen} other {Alle # ontvangers mailen}}",
+        "notify_some": "Kies wie je mailt",
+        "notify_none": "Niemand mailen",
+        "include_password": "Het nieuwe wachtwoord in de e-mail zetten",
+        "apply_link": "Nieuwe link maken",
+        "apply_password": "Wachtwoord wijzigen",
+        "apply_both": "Link en wachtwoord wijzigen",
+        "done_link": "Nieuwe link gemaakt",
+        "done_password": "Wachtwoord gewijzigd",
+        "done_both": "Link en wachtwoord gewijzigd",
+        "failed": "Kan de deellink niet wijzigen",
+        "link_warning": "De huidige link werkt meteen niet meer. Wie de bestanden nog nodig heeft, heeft de nieuwe link nodig.",
+        "done_link_notified": "{value, plural, one {Nieuwe link gemaakt en naar # ontvanger verzonden} other {Nieuwe link gemaakt en naar # ontvangers verzonden}}",
+        "done_password_notified": "{value, plural, one {Wachtwoord gewijzigd en # ontvanger ingelicht} other {Wachtwoord gewijzigd en # ontvangers ingelicht}}",
+        "done_both_notified": "{value, plural, one {Link en wachtwoord gewijzigd en # ontvanger ingelicht} other {Link en wachtwoord gewijzigd en # ontvangers ingelicht}}"
+      }
     },
     "stats": {
       "downloads": {
@@ -1376,7 +1449,8 @@
         "mail_server": "Mailserver",
         "credentials": "Inloggegevens",
         "sender": "Afzender",
-        "security": "Accountbeveiliging"
+        "security": "Accountbeveiliging",
+        "recipients": "Ontvangers"
       },
       "login_message_placeholder": "Log in om bestanden te uploaden.",
       "trusted_proxies_hint": "Druk na elk IP-adres of CIDR-bereik op Enter of typ een komma. Gebruik nooit * als bezoekers Erugo rechtstreeks kunnen bereiken.",
@@ -1563,7 +1637,27 @@
       "login_page_mode_providers_only": "Alleen authenticatieproviders en passkeys",
       "login_page_mode_providers_first": "Authenticatieproviders en passkeys, met een knop \"Inloggen met e-mail\"",
       "login_page_mode_help": "Als zowel externe providers als inloggen met een passkey zijn uitgeschakeld, is het e-mailformulier altijd zichtbaar. Voeg ?login=email toe aan het adres om het formulier te tonen, ongeacht deze instelling.",
-      "login_page_description": "Als iedereen via een provider zoals Microsoft of Google inlogt, kun je het formulier voor e-mail en wachtwoord verbergen of achter een knop zetten. Dit geldt ook voor de knop ‘Account aanmaken’. Alleen de weergave verandert. Wie een wachtwoord heeft, kan daarmee blijven inloggen. Ook de mobiele app gebruikt nog steeds een wachtwoord."
+      "login_page_description": "Als iedereen via een provider zoals Microsoft of Google inlogt, kun je het formulier voor e-mail en wachtwoord verbergen of achter een knop zetten. Dit geldt ook voor de knop ‘Account aanmaken’. Alleen de weergave verandert. Wie een wachtwoord heeft, kan daarmee blijven inloggen. Ook de mobiele app gebruikt nog steeds een wachtwoord.",
+      "admin_download_expired_enabled": "Beheerders mogen verlopen deellinks downloaden",
+      "admin_download_expired_enabled_description": "Beheerders kunnen elke deellink downloaden waarvan de bestanden nog niet zijn opgeruimd, ook verlopen, opgebruikte en beveiligde. Deze downloads tellen niet mee voor de downloadlimiet.",
+      "owner_download_expired_enabled": "Gebruikers mogen hun eigen verlopen deellinks downloaden",
+      "owner_download_expired_enabled_description": "Gebruikers kunnen hun eigen deellinks downloaden tot de bestanden zijn opgeruimd, ook na het verlopen of als de downloads op zijn. Ook deze downloads tellen niet mee.",
+      "locked_hidden_defaults": "Verborgen bij vergrendelde deellinks",
+      "locked_hidden_defaults_description": "Wat een beveiligde deellink verbergt tot het wachtwoord is ingevoerd. Dit zijn de beginkeuzes voor nieuwe deellinks. Ze zijn per deellink aan te passen.",
+      "remember_recipients_default": "Ontvangers van nieuwe deellinks onthouden",
+      "remember_recipients_default_description": "Bewaart de ontvangers bij de deellink, zodat je de link opnieuw kunt mailen of een nieuwe link of nieuw wachtwoord kunt doorgeven. Dit is bij het uploaden uit te zetten. De link wordt dan nog steeds één keer gemaild.",
+      "recipient_suggestions_enabled": "Eerdere ontvangers voorstellen",
+      "recipient_suggestions_enabled_description": "Stelt bij het toevoegen van een ontvanger mensen voor aan wie de gebruiker eerder iets heeft gestuurd. Iedereen ziet alleen eigen contacten.",
+      "password_in_email_allowed": "Nieuwe wachtwoorden in e-mails toestaan",
+      "password_in_email_allowed_description": "Staat toe dat het nieuwe wachtwoord van een deellink in de e-mail over de wijziging komt. Zet dit uit als wachtwoorden alleen op een andere manier mogen worden doorgegeven.",
+      "forget_recipient": "Een ontvanger vergeten",
+      "forget_recipient_description": "Verwijdert een e-mailadres bij alle deellinks, bijvoorbeeld als iemand vergeten wil worden. Verzonden e-mails zijn niet terug te halen. Ontvangers worden ook verwijderd als de bestanden van een deellink worden opgeruimd.",
+      "forget_recipient_button": "Vergeten",
+      "forget_recipient_confirm": "{email} bij alle deellinks verwijderen? Dit kan niet ongedaan worden gemaakt.",
+      "auth_provider_config_team_id": "Team-ID",
+      "auth_provider_config_key_id": "Sleutel-ID",
+      "auth_provider_config_private_key": "Privésleutel (inhoud van het .p8-bestand)",
+      "forget_recipient_done": "{value, plural, =0 {{email} stond bij geen enkele deellink} one {{email} verwijderd bij # deellink} other {{email} verwijderd bij # deellinks}}"
     },
     "system_auth_provider_info_link": "Over {name}",
     "table": {
@@ -2034,7 +2128,8 @@
     "pause": "Upload pauzeren",
     "resume": "Upload hervatten",
     "size_exceeded": "De bestanden van deze deellink zijn samen groter dan de limiet van {limit}.",
-    "upload_failed": "Uploaden mislukt. {reason}"
+    "upload_failed": "Uploaden mislukt. {reason}",
+    "remember_recipients": "Ontvangers van deze deellink onthouden"
   },
   "uploading": {
     "files": "{value, plural, one {# bestand wordt geüpload} other {# bestanden worden geüpload}}"
@@ -2086,5 +2181,6 @@
       "expired_on": "Verlopen op {date}",
       "open": "Downloadpagina openen"
     }
-  }
+  },
+  "Share Access Changed": "Toegang tot deellink gewijzigd"
 }

@@ -4,7 +4,8 @@ import { useSetting } from '../composables/useSetting'
 import {
   expireShare,
   requestShareDeletion,
-  purgeShare
+  purgeShare,
+  getSignedDownloadLink
 } from '../api'
 import {
   SquareArrowOutUpRight,
@@ -18,7 +19,10 @@ import {
   FilePlus2,
   Copy,
   Link2,
-  Search
+  Search,
+  Settings2,
+  Users,
+  KeyRound
 } from 'lucide-vue-next'
 import { useToast } from 'vue-toastification'
 import { niceFileSize } from '../utils'
@@ -30,6 +34,8 @@ import ExtendShareSheet from './ExtendShareSheet.vue'
 import { store } from '../store'
 import ShareFilesUploader from './ShareFilesUploader.vue'
 import CloneShareSheet from './CloneShareSheet.vue'
+import ShareManager from './settings/shareManager.vue'
+import { domData } from '../domData'
 import { useTranslate } from '@tolgee/vue'
 import { useConfirmDialog } from '../composables/useConfirmDialog'
 
@@ -56,6 +62,19 @@ const limitTarget = ref(null)
 // The share the uploader is putting files into, and whether it adds or replaces
 const filesTarget = ref(null)
 const cloneShareTarget = ref(null)
+// The share being managed, and the part of the manager to open on
+const managed = ref(null)
+const closeManager = (changed) => {
+  managed.value = null
+  if (changed) emit('refresh')
+}
+
+// Admins and owners can each be allowed to download shares the public link no
+// longer gives out: expired ones, and ones that ran out of downloads.
+const settings = domData()
+const anyDownload = () =>
+  (store.isAdmin() && settings.admin_download_expired_enabled !== false) ||
+  (!allUsers.value && settings.owner_download_expired_enabled !== false)
 const search = ref('')
 const statusFilter = ref(props.widget ? 'active' : 'all')
 
@@ -120,7 +139,7 @@ const rowMenuItems = (share, status) => [
     icon: Link2,
     action: () => copyShareLink(share)
   },
-  status === 'active' && {
+  !share.deleted && (status === 'active' || anyDownload()) && {
     key: 'download',
     label: t.value('settings.myShares.download_all'),
     icon: HardDriveDownload,
@@ -147,6 +166,25 @@ const rowMenuItems = (share, status) => [
     label: t.value('settings.myShares.clone_share'),
     icon: Copy,
     action: () => (cloneShareTarget.value = share)
+  },
+  !share.deleted && {
+    key: 'manage',
+    label: t.value('settings.share.manage.details_title'),
+    icon: Settings2,
+    divider: true,
+    action: () => (managed.value = { share, section: 'details' })
+  },
+  !share.deleted && {
+    key: 'recipients',
+    label: t.value('settings.share.manage.recipients_tab', { value: share.recipients?.length ?? 0 }),
+    icon: Users,
+    action: () => (managed.value = { share, section: 'recipients' })
+  },
+  !share.deleted && {
+    key: 'access',
+    label: t.value('settings.share.manage.access_tab'),
+    icon: KeyRound,
+    action: () => (managed.value = { share, section: 'access' })
   },
   !share.expired && !share.deleted && {
     key: 'expire',
@@ -201,7 +239,15 @@ const handleExtendShareClick = (share) => {
 }
 
 const downloadShare = async (share) => {
-  window.location.href = `/api/shares/${share.long_id}/download`
+  if (!anyDownload()) {
+    window.location.href = `/api/shares/${share.long_id}/download`
+    return
+  }
+  try {
+    window.location.href = await getSignedDownloadLink(share.id)
+  } catch (error) {
+    toast.error(t.value('settings.error.shareDownload'))
+  }
 }
 
 const handleRequestDeletionClick = async (share) => {
@@ -264,6 +310,7 @@ const clearFilters = () => {
       @done="!widget && emit('refresh')"
     />
     <CloneShareSheet v-if="!allUsers" :share="cloneShareTarget" @close="cloneShareTarget = null" @done="emit('refresh')" />
+    <ShareManager :share="managed?.share ?? null" :section="managed?.section" @close="closeManager" />
     <DownloadLimitSheet :share="limitTarget" @close="limitTarget = null" @saved="emit('limit-saved', $event)" />
   </Teleport>
   <section class="share-list" :class="{ 'sp-card': !widget, compact: widget }">

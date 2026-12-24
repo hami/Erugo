@@ -109,38 +109,38 @@ const resend = async () => {
         </div>
       </div>
       <div class="recipient-actions">
-        <button
+        <button type="button"
           v-if="canResend && !confirmingDelete"
           class="secondary icon-only"
-          :title="$t('settings.share.recipients.resend')"
+          :title="$t('settings.share.recipients.resend')" :aria-label="$t('settings.share.recipients.resend')"
           :disabled="busy"
           @click="resend"
         >
           <Send />
         </button>
-        <button
+        <button type="button"
           v-if="!confirmingDelete"
           class="secondary icon-only"
-          :title="$t('settings.share.recipients.edit')"
+          :title="$t('settings.share.recipients.edit')" :aria-label="$t('settings.share.recipients.edit')"
           :disabled="busy"
           @click="startEdit"
         >
           <Pencil />
         </button>
-        <button
+        <button type="button"
           class="secondary"
           :class="{ 'icon-only': !confirmingDelete, 'confirm-delete': confirmingDelete }"
-          :title="$t('settings.share.recipients.remove')"
+          :title="$t('settings.share.recipients.remove')" :aria-label="$t('settings.share.recipients.remove')"
           :disabled="busy"
           @click="remove"
         >
           <Trash2 />
           <span v-if="confirmingDelete">{{ $t('settings.share.recipients.confirm_remove') }}</span>
         </button>
-        <button
+        <button type="button"
           v-if="confirmingDelete"
           class="secondary icon-only"
-          :title="$t('settings.share.manage.cancel')"
+          :title="$t('settings.cancel')" :aria-label="$t('settings.cancel')"
           @click="confirmingDelete = false"
         >
           <X />
@@ -154,10 +154,10 @@ const resend = async () => {
         <input type="email" v-model="editEmail" :placeholder="$t('settings.users.email')" @keyup.enter="saveEdit" />
       </div>
       <div class="recipient-actions">
-        <button class="icon-only" :title="$t('settings.share.manage.save')" :disabled="busy" @click="saveEdit">
+        <button type="button" class="icon-only" :title="$t('settings.share.manage.save')" :aria-label="$t('settings.share.manage.save')" :disabled="busy" @click="saveEdit">
           <Check />
         </button>
-        <button class="secondary icon-only" :title="$t('settings.share.manage.cancel')" @click="editing = false">
+        <button type="button" class="secondary icon-only" :title="$t('settings.cancel')" :aria-label="$t('settings.cancel')" @click="editing = false">
           <X />
         </button>
       </div>
@@ -172,8 +172,9 @@ const resend = async () => {
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  background: var(--panel-section-background-color);
-  border-radius: 5px;
+  background: var(--panel-item-background-color);
+  color: var(--panel-item-text-color);
+  border-radius: 9px;
 }
 
 .recipient-check {
@@ -216,28 +217,30 @@ const resend = async () => {
   }
 }
 
-.recipient-actions {
+// The sheet these rows sit in stretches its buttons to full width
+.recipient-row .recipient-actions {
   display: flex;
   gap: 5px;
   flex-shrink: 0;
-  button {
+
+  .secondary, .icon-only {
     margin: 0;
     height: 36px;
-    &.icon-only {
-      width: 36px;
-      svg {
-        width: 18px;
-        height: 18px;
-        margin-right: 0;
-      }
-    }
-    &.confirm-delete {
-      padding: 0 12px;
-      display: flex !important;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
+    width: auto;
+    padding: 0 12px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .icon-only {
+    width: 36px;
+    padding: 0;
+  }
+
+  svg {
+    width: 17px;
+    height: 17px;
+    margin: 0;
   }
 }
 </style>

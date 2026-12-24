@@ -5,7 +5,6 @@ import {
   Users,
   KeyRound,
   Save,
-  CircleX,
   UserPlus,
   Link2,
   Copy,
@@ -18,7 +17,9 @@ import { updateShare, changeShareAccess, addShareRecipient } from '../../api'
 import LockedHiddenOptions from '../lockedHiddenOptions.vue'
 import ShareRecipientRow from './shareRecipientRow.vue'
 import RecipientSuggestions from '../recipientSuggestions.vue'
-import { domData } from '../../domData'
+import SlideUpSheet from '../SlideUpSheet.vue'
+import { domData, LOCKED_HIDEABLE } from '../../domData'
+import { shareTitle } from '../../lib/shareList'
 
 const { t } = useTranslate()
 const toast = useToast()
@@ -33,18 +34,12 @@ const props = defineProps({
   section: {
     type: String,
     default: 'details'
-  },
-  // With section 'access', which change to start on: 'link', 'password' or 'both'
-  accessMode: {
-    type: String,
-    default: 'link'
   }
 })
 
 // close(changed): changed is true if anything was saved, so the list can reload
 const emit = defineEmits(['close'])
 
-const active = computed(() => props.share !== null)
 const current = ref(null)
 const tab = ref('details')
 const changed = ref(false)
@@ -61,6 +56,12 @@ const newRecipientName = ref('')
 const newRecipientEmail = ref('')
 const sendToNew = ref(true)
 const recipientQuery = ref('')
+
+const tabs = computed(() => [
+  { key: 'details', icon: Settings2, label: t.value('settings.share.manage.details') },
+  { key: 'recipients', icon: Users, label: t.value('settings.share.manage.recipients_tab', { value: recipients.value.length }) },
+  { key: 'access', icon: KeyRound, label: t.value('settings.share.manage.access_tab') }
+])
 
 // Link & password: step 'choose' then step 'notify'
 const accessStep = ref('choose')
@@ -86,7 +87,7 @@ watch(
     changed.value = false
     tab.value = props.section
     resetDetails()
-    resetAccess(props.accessMode)
+    resetAccess()
     newRecipientName.value = ''
     newRecipientEmail.value = ''
     sendToNew.value = true
@@ -94,9 +95,10 @@ watch(
 )
 
 const resetDetails = () => {
-  name.value = current.value.name
+  name.value = current.value.name ?? ''
   removePassword.value = false
-  lockedHidden.value = [...(current.value.locked_hidden || [])]
+  // Nothing chosen yet means everything is hidden
+  lockedHidden.value = [...(current.value.locked_hidden ?? LOCKED_HIDEABLE)]
   nameError.value = null
 }
 
@@ -120,7 +122,6 @@ const changesLink = computed(() => mode.value === 'link' || mode.value === 'both
 const willBeProtected = computed(() => current.value?.password_protected && !removePassword.value)
 
 const close = () => emit('close', changed.value)
-
 
 const updateRecipients = (list) => {
   current.value.recipients = list
@@ -244,52 +245,43 @@ const applyAccess = async () => {
   }
 }
 
-const copyUrl = () => {
-  navigator.clipboard.writeText(shareUrl.value)
+const copyUrl = async () => {
+  try {
+    await navigator.clipboard.writeText(shareUrl.value)
+  } catch {
+    toast.error(t.value('settings.myShares.link_copy_failed'))
+    return
+  }
   copied.value = true
   setTimeout(() => (copied.value = false), 1000)
 }
 </script>
 
 <template>
-  <!-- .self: content swaps between steps, so a click inside can land on an element already gone -->
-  <div class="user-form-overlay" :class="{ active }" @click.self="close">
-    <div class="user-form" v-if="current">
-      <h2>
-        {{ current.name }}
-      </h2>
-
+  <SlideUpSheet
+    :open="!!share"
+    :title="current ? shareTitle(current) : ''"
+    show-close
+    :before-close="() => !busy"
+    @close="close"
+  >
+    <div class="share-manager" v-if="current">
       <div class="manage-tabs" role="tablist">
         <button
+          v-for="item in tabs"
+          :key="item.key"
+          type="button"
           role="tab"
-          :aria-selected="tab === 'details'"
-          :class="{ active: tab === 'details' }"
-          @click="tab = 'details'"
+          class="manage-tab"
+          :aria-selected="tab === item.key"
+          :class="{ active: tab === item.key }"
+          @click="tab = item.key"
         >
-          <Settings2 />
-          {{ $t('settings.share.manage.details') }}
-        </button>
-        <button
-          role="tab"
-          :aria-selected="tab === 'recipients'"
-          :class="{ active: tab === 'recipients' }"
-          @click="tab = 'recipients'"
-        >
-          <Users />
-          {{ $t('settings.share.manage.recipients_tab', { value: recipients.length }) }}
-        </button>
-        <button
-          role="tab"
-          :aria-selected="tab === 'access'"
-          :class="{ active: tab === 'access' }"
-          @click="tab = 'access'"
-        >
-          <KeyRound />
-          {{ $t('settings.share.manage.access_tab') }}
+          <component :is="item.icon" aria-hidden="true" />
+          {{ item.label }}
         </button>
       </div>
 
-      <!-- Details -->
       <template v-if="tab === 'details'">
         <div class="input-container">
           <label for="manage_share_name">{{ $t('Share Name') }}</label>
@@ -310,20 +302,8 @@ const copyUrl = () => {
         </div>
 
         <LockedHiddenOptions v-if="willBeProtected" v-model="lockedHidden" id-prefix="manage_share_locked_hidden" />
-
-        <div class="button-bar">
-          <button @click="saveDetails" :disabled="busy">
-            <Save />
-            {{ $t('settings.share.manage.save') }}
-          </button>
-          <button class="secondary close-button" @click="close">
-            <CircleX />
-            {{ $t('settings.close') }}
-          </button>
-        </div>
       </template>
 
-      <!-- Recipients -->
       <template v-if="tab === 'recipients'">
         <div class="recipient-list" v-if="recipients.length">
           <ShareRecipientRow
@@ -331,7 +311,7 @@ const copyUrl = () => {
             :key="recipient.id"
             :share-id="current.id"
             :recipient="recipient"
-            :can-resend="!current.deleted && !current.expired"
+            :can-resend="!current.expired"
             @updated="updateRecipients"
           />
         </div>
@@ -343,12 +323,14 @@ const copyUrl = () => {
               type="text"
               v-model="newRecipientName"
               :placeholder="$t('settings.users.name')"
+              :aria-label="$t('settings.users.name')"
               @input="recipientQuery = newRecipientName"
             />
             <input
               type="email"
               v-model="newRecipientEmail"
               :placeholder="$t('settings.users.email')"
+              :aria-label="$t('settings.users.email')"
               @input="recipientQuery = newRecipientEmail"
               @keyup.enter="addRecipient"
             />
@@ -362,27 +344,19 @@ const copyUrl = () => {
             <input type="checkbox" id="manage_send_to_new" v-model="sendToNew" />
             <label for="manage_send_to_new">{{ $t('settings.share.recipients.send_now') }}</label>
           </div>
-          <button @click="addRecipient" :disabled="busy || current.deleted">
+          <button type="button" class="add-button" @click="addRecipient" :disabled="busy">
             <UserPlus />
             {{ $t('settings.share.recipients.add') }}
           </button>
         </div>
-
-        <div class="button-bar">
-          <button class="secondary close-button" @click="close">
-            <CircleX />
-            {{ $t('settings.close') }}
-          </button>
-        </div>
       </template>
 
-      <!-- Link & password -->
       <template v-if="tab === 'access' && accessStep === 'choose'">
         <div class="share-link">
           <div class="share-link-label">{{ $t('Share URL') }}</div>
           <div class="share-link-row">
             <code>{{ shareUrl }}</code>
-            <button class="secondary icon-only" :title="$t('settings.share.access.copy')" @click="copyUrl">
+            <button type="button" class="secondary icon-only" :title="$t('settings.myShares.copy_link')" :aria-label="$t('settings.myShares.copy_link')" @click="copyUrl">
               <Check v-if="copied" />
               <Copy v-else />
             </button>
@@ -434,16 +408,6 @@ const copyUrl = () => {
             <div class="error-message" v-if="passwordError">{{ passwordError }}</div>
           </div>
         </template>
-
-        <div class="button-bar">
-          <button @click="toNotifyStep" :disabled="busy || current.deleted">
-            {{ $t('settings.share.access.next') }}
-          </button>
-          <button class="secondary close-button" @click="close">
-            <CircleX />
-            {{ $t('settings.close') }}
-          </button>
-        </div>
       </template>
 
       <template v-if="tab === 'access' && accessStep === 'notify'">
@@ -486,113 +450,77 @@ const copyUrl = () => {
           <input type="checkbox" id="manage_include_password" v-model="includePassword" />
           <label for="manage_include_password">{{ $t('settings.share.access.include_password') }}</label>
         </div>
-
-        <div class="button-bar">
-          <button @click="applyAccess" :disabled="busy || (notifyWho === 'some' && !notifyIds.length)">
-            <Link2 v-if="changesLink" />
-            <KeyRound v-else />
-            {{ $t(`settings.share.access.apply_${mode}`) }}
-          </button>
-          <button class="secondary close-button" @click="accessStep = 'choose'" :disabled="busy">
-            <ArrowLeft />
-            {{ $t('settings.share.access.back') }}
-          </button>
-        </div>
       </template>
     </div>
-  </div>
+
+    <template #footer-end v-if="current && tab !== 'recipients'">
+      <button type="button" v-if="tab === 'details'" @click="saveDetails" :disabled="busy">
+        <Save />
+        {{ $t('settings.share.manage.save') }}
+      </button>
+      <button type="button" v-else-if="accessStep === 'choose'" @click="toNotifyStep" :disabled="busy">
+        {{ $t('settings.share.access.next') }}
+      </button>
+      <template v-else>
+        <button type="button" @click="applyAccess" :disabled="busy || (notifyWho === 'some' && !notifyIds.length)">
+          <Link2 v-if="changesLink" />
+          <KeyRound v-else />
+          {{ $t(`settings.share.access.apply_${mode}`) }}
+        </button>
+        <button type="button" class="secondary" @click="accessStep = 'choose'" :disabled="busy">
+          <ArrowLeft />
+          {{ $t('settings.share.access.back') }}
+        </button>
+      </template>
+    </template>
+  </SlideUpSheet>
 </template>
 
 <style lang="scss" scoped>
-.user-form-overlay {
-  border-radius: 10px 10px 0 0;
-  position: fixed;
-  top: 0;
-  left: 0;
+.share-manager {
   width: 100%;
-  height: 100%;
-  background: var(--overlay-background-color);
-  backdrop-filter: blur(10px);
-  z-index: 230;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--panel-text-color);
 
-  h2 {
-    margin-bottom: 0;
-    font-size: 22px;
-    color: var(--panel-text-color);
-    width: 100%;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  p {
-    color: var(--panel-text-color);
-    text-align: left;
-    margin: 0;
-  }
-
-  .user-form {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translate(-50%, 100%);
-    width: min(520px, 100vw);
-    max-height: 100vh;
-    overflow-y: auto;
-    background: var(--panel-background-color);
-    color: var(--panel-text-color);
-    padding: 20px;
-    border-radius: 10px 10px 0 0;
-    box-shadow: 0 0 100px 0 rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 12px;
-    transition: all 0.3s ease;
-  }
-
-  &.active {
-    opacity: 1;
-    pointer-events: auto;
-    .user-form {
-      transform: translate(-50%, 0%);
-    }
-  }
+  p { margin: 0; }
 }
 
 .manage-tabs {
-  width: 100%;
   display: flex;
   gap: 4px;
   padding: 4px;
-  background: var(--panel-section-background-color);
-  border-radius: 6px;
-  button {
-    flex: 1;
-    height: 36px;
-    padding: 0 8px;
+  background: color-mix(in srgb, var(--panel-text-color) 6%, transparent);
+  border-radius: 10px;
+
+  // The sheet stretches its buttons to full width; these share the row
+  .manage-tab.manage-tab {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 36px;
+    margin: 0;
+    padding: 4px 8px;
     gap: 6px;
-    font-size: 0.85rem;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
     background: transparent;
     color: var(--panel-text-color);
-    white-space: nowrap;
+    border-radius: 7px;
+
     svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       margin: 0;
+      flex: none;
     }
-    &:hover {
-      background: var(--panel-section-background-color-alt);
-      color: var(--panel-text-color);
-    }
-    &.active {
-      background: var(--panel-background-color);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+
+    &:hover, &.active {
+      background: color-mix(in srgb, var(--link-color) 12%, transparent);
+      color: var(--link-color);
     }
   }
 }
@@ -604,15 +532,6 @@ const copyUrl = () => {
 // The shared style keeps a second grid row for help text these boxes don't have
 .checkbox-container {
   grid-template-rows: auto;
-}
-
-.button-bar {
-  width: 100%;
-  display: flex;
-  gap: 10px;
-  button {
-    flex: 1;
-  }
 }
 
 .recipient-list {
@@ -632,8 +551,8 @@ const copyUrl = () => {
   flex-direction: column;
   gap: 8px;
   padding: 10px;
-  border: 1px dashed var(--panel-section-background-color-alt);
-  border-radius: 5px;
+  border: 1px dashed color-mix(in srgb, var(--panel-text-color) 25%, transparent);
+  border-radius: 9px;
   .add-recipient-fields {
     display: flex;
     gap: 8px;
@@ -643,15 +562,12 @@ const copyUrl = () => {
       margin: 0;
     }
   }
-  button {
-    width: 100%;
-  }
 }
 
 .share-link {
   width: 100%;
-  background: var(--panel-section-background-color);
-  border-radius: 5px;
+  background: var(--panel-item-background-color);
+  border-radius: 9px;
   padding: 10px;
   .share-link-label {
     font-size: 0.8rem;
@@ -668,8 +584,10 @@ const copyUrl = () => {
       color: var(--panel-text-color);
       word-break: break-all;
     }
-    button {
+    .secondary.icon-only {
       flex-shrink: 0;
+      width: 40px;
+      margin: 0;
     }
   }
 }
@@ -690,8 +608,8 @@ const copyUrl = () => {
   column-gap: 10px;
   align-items: center;
   padding: 10px;
-  border-radius: 5px;
-  background: var(--panel-section-background-color);
+  border-radius: 9px;
+  background: var(--panel-item-background-color);
   border: 2px solid transparent;
   cursor: pointer;
   color: var(--panel-text-color);
@@ -747,8 +665,8 @@ const copyUrl = () => {
 .warning {
   width: 100%;
   padding: 10px;
-  border-radius: 5px;
-  background: var(--panel-section-background-color);
+  border-radius: 9px;
+  background: var(--panel-item-background-color);
   font-size: 0.85rem;
 }
 

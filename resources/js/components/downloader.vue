@@ -69,7 +69,7 @@ onMounted(() => {
 watchEffect(() => {
   if (store.settingsOpen) return
   if (!share.value) return setPageTitle(t.value('download.title'))
-  document.title = share.value.locked ? t.value('share.passwordProtected') : share.value.name
+  document.title = share.value.name ?? t.value('share.passwordProtected')
 })
 
 const fetchShare = async () => {
@@ -91,8 +91,9 @@ const password = ref('')
 const error = ref(null)
 const unlocking = ref(false)
 
-// A protected share arrives locked, with no name or files. Sending the right
-// password gets the full share back.
+// A protected share arrives locked, with only the details its owner chose to
+// show. Sending the right password gets the full share back, and sets a cookie
+// that keeps it unlocked in this browser.
 const unlockShare = async () => {
   if (!password.value) {
     error.value = t.value('share.download.password_required_short')
@@ -126,9 +127,11 @@ const unlockShare = async () => {
 
 // Hand a download to the browser. An open share uses a plain link, which the
 // browser can pick up again if the connection drops. A protected share POSTs
-// its password in a form so it stays out of the URL.
+// its password in a form so it stays out of the URL. One that was already
+// unlocked on an earlier visit has a cookie for that, so a plain link will do.
 const startDownload = (url, fields = {}) => {
-  if (!share.value.password_protected) {
+  const sendPassword = share.value.password_protected && !!password.value
+  if (!sendPassword) {
     const query = new URLSearchParams(fields).toString()
     // A very long list of files wouldn't fit in a URL, so that goes in a form too.
     if (query.length < 1500) {
@@ -140,7 +143,7 @@ const startDownload = (url, fields = {}) => {
   const form = document.createElement('form')
   form.action = url
   form.method = 'POST'
-  const values = share.value.password_protected ? { ...fields, password: password.value } : fields
+  const values = sendPassword ? { ...fields, password: password.value } : fields
   for (const [name, value] of Object.entries(values)) {
     const input = document.createElement('input')
     input.type = 'hidden'
@@ -360,7 +363,20 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
     <template v-if="share && share.locked">
       <div class="password-input-container">
         <div class="lock-badge"><Lock /></div>
-        <h1>{{ $t('share.passwordProtected') }}</h1>
+        <h1>{{ share.name ?? $t('share.passwordProtected') }}</h1>
+        <div class="share-facts" v-if="share.user || share.file_count != null">
+          <span class="fact" v-if="share.user"><User />{{ $t('share.from', 'From {name}', { name: share.user.name }) }}</span>
+          <template v-if="share.file_count != null">
+            <span class="fact">
+              <Files />{{ $t('share.contains.count', '{value} files', { value: share.file_count }) }}
+            </span>
+            <span class="fact"><HardDrive />{{ niceFileSize(share.size) }}</span>
+          </template>
+        </div>
+        <div class="share-message" v-if="share.description">
+          <h6>{{ share.user?.name ? $t('message.from', { name: share.user.name.split(' ')[0] }) : $t('invite.labels.message') }}</h6>
+          <div class="message">{{ share.description }}</div>
+        </div>
         <p class="text-center">{{ $t('share.download.password_required') }}</p>
         <div class="input-container">
           <input
@@ -377,6 +393,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         <button class="download-button mt-3" :disabled="unlocking" @click="unlockShare">
           {{ $t('share.download.unlock', 'Unlock') }}
         </button>
+        <ul class="locked-files" v-if="share.files?.length">
+          <li v-for="(file, index) in share.files" :key="index">
+            <component :is="getFileIcon(file.type)" aria-hidden="true" />
+            <FileName :name="file.full_path ? `${file.full_path}/${file.name}` : file.name" />
+            <span class="locked-file-size">{{ niceFileSize(file.size) }}</span>
+          </li>
+        </ul>
       </div>
     </template>
 
@@ -1356,12 +1379,29 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   flex-direction: column;
   align-items: center;
   padding: 28px;
+  max-height: 100%;
+  overflow-y: auto;
+
+  > * { flex-shrink: 0; }
 
   h1 {
     font-size: 24px;
     font-weight: 650;
     letter-spacing: -0.4px;
     margin: 0 0 8px;
+    max-width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .share-facts {
+    justify-content: center;
+    margin: 4px 0 14px;
+  }
+
+  .share-message {
+    max-height: 180px;
+    margin: 0 0 16px;
   }
 
   p {
@@ -1373,6 +1413,36 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   input {
     width: 100%;
     display: block;
+  }
+}
+
+// What's inside, when the owner lets that show before the password
+.locked-files {
+  width: 100%;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid var(--dl-line);
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    color: var(--dl-accent);
+  }
+
+  .locked-file-size {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--dl-muted);
   }
 }
 
