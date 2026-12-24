@@ -364,7 +364,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       <div class="password-input-container">
         <div class="lock-badge"><Lock /></div>
         <h1>{{ share.name ?? $t('share.passwordProtected') }}</h1>
-        <div class="share-facts" v-if="share.user || share.file_count != null">
+        <div class="share-facts">
           <span class="fact" v-if="share.user"><User />{{ $t('share.from', 'From {name}', { name: share.user.name }) }}</span>
           <template v-if="share.file_count != null">
             <span class="fact">
@@ -372,6 +372,19 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
             </span>
             <span class="fact"><HardDrive />{{ niceFileSize(share.size) }}</span>
           </template>
+          <span class="fact">
+            <Clock />
+            <template v-if="!share.expires_at">{{ $t('share.never_expires', 'Never expires') }}</template>
+            <template v-else>
+              {{
+                $t('share.expires.in', {
+                  days: timeUntilExpiration(share.expires_at).days,
+                  hours: timeUntilExpiration(share.expires_at).hours,
+                  minutes: timeUntilExpiration(share.expires_at).minutes
+                })
+              }}
+            </template>
+          </span>
         </div>
         <div class="share-message" v-if="share.description">
           <h6>{{ share.user?.name ? $t('message.from', { name: share.user.name.split(' ')[0] }) : $t('invite.labels.message') }}</h6>

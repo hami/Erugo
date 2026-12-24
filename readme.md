@@ -1,3 +1,5 @@
+> **This is a fork.** [`hami/Erugo`](https://github.com/hami/Erugo), branch `saru`, is [Erugo](https://github.com/ErugoOSS/Erugo) v0.5.2 plus the features listed under [What's new in this fork](#whats-new-in-this-fork). Everything else is upstream Erugo. Please report problems with these features here rather than upstream.
+
 [![Pulls](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ErugoOSS/erugo-stats/main/pulls.json)](https://github.com/ErugoOSS/Erugo/pkgs/container/erugo) [![GitHub Repo stars](https://img.shields.io/github/stars/ErugoOSS/Erugo)](https://github.com/ErugoOSS/Erugo) [![Open issues](https://img.shields.io/github/issues/ErugoOSS/Erugo)](https://github.com/ErugoOSS/Erugo/issues) [![Closed issues](https://img.shields.io/github/issues-closed/ErugoOSS/Erugo)](https://github.com/ErugoOSS/Erugo/issues?q=is%3Aissue+is%3Aclosed) [![Commits since latest release](https://img.shields.io/github/commits-since/ErugoOSS/Erugo/latest)](https://github.com/ErugoOSS/Erugo/releases/latest) [![License](https://img.shields.io/github/license/ErugoOSS/Erugo)](LICENSE)
 
 [![Discord Banner 2](https://img.shields.io/badge/Join%20Us%20On%20Discord-8A2BE2)](https://discord.gg/M74X2wmqY8)
@@ -36,6 +38,64 @@ MIT licensed. Inspect the code, contribute features, or fork it for your own nee
 If you would like to support Erugo's development, please consider donating to the project. Your support helps me maintain and improve the software.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B11BF8EC)
+
+## What's new in this fork
+
+These features build on upstream v0.5.2. The fork's earlier version was based on v0.2.15. Some of what it added is now part of Erugo itself (trusted proxies, rate limits on share passwords, single-file downloads from protected shares, ending a share at once), so this version uses upstream's own way of doing those.
+
+### Manage a share after it's made
+
+The menu on each row in My Shares and All Shares has **Edit details**, **Recipients** and **Link & password**.
+
+- **Details:** rename the share, remove its password, and choose what it hides while locked.
+- **Recipients:** everyone the share was sent to. Email someone the link again, edit or remove them, or add more people. Recipients are recorded when a share is created, unless *Remember recipients on this share* is unticked. People you've sent shares to before are suggested as you type. You only ever see your own contacts.
+- **Link & password:** make a new link, change the password, or both, then choose who to tell. The old link stops working at once. Including the new password in the email is off unless you tick it.
+- API: `PUT /api/shares/{id}`, `POST /api/shares/{id}/change-access`, `POST|PUT|DELETE /api/shares/{id}/recipients[/{recipientId}]`, `POST /api/shares/{id}/recipients/{recipientId}/resend`
+
+### Privacy controls
+
+Under Settings → System → Shares → Recipients.
+
+- A share's recipients are deleted when its files are cleaned up.
+- **Forget a recipient** removes one email address from every share.
+- **Suggest past recipients** and **Allow new passwords in emails** can each be turned off.
+
+### Choose what a locked share shows
+
+Upstream, a password-protected share shows nothing but its expiry until the password is entered. Here each share can show any of: the file list, the file count and size, the message, the sender's name, and the share's name. The defaults for new shares are under Settings → System → Shares → *Hidden on locked shares*, and start with everything hidden. A file list shown early has names and sizes only, with no thumbnails or downloads.
+
+`GET /api/shares/{share}` leaves hidden details out, and lists them in `hidden`.
+
+### An unlocked share stays unlocked
+
+Once someone enters the right password, their browser stays unlocked until the share expires. This uses an HttpOnly cookie holding a signature over the share's id, link and password hash. Changing the password or link locks everyone out again.
+
+### Download expired shares
+
+**Download all files** works for admins and owners on any share that hasn't been deleted, even if it has expired or run out of downloads. Each can be turned off under Settings → System → Shares. The browser gets a signed link that lasts five minutes. These downloads don't count towards the share's limit.
+
+### Sign in with Apple
+
+Add it under Settings → System → Auth. It needs a Services ID (the client ID), your Team ID, and a Sign in with Apple key: its Key ID and the contents of the `.p8` file. Erugo signs a short-lived client secret at each sign-in, so there's no secret to renew. People who choose Hide My Email get a relay address, so they should link Apple from their profile while signed in.
+
+### Theme footer colours
+
+A theme can add an optional `footer` section for the "Powered by" line, which sits on the background image. Every key is optional.
+
+```json
+"footer": {
+  "background": "rgba(246, 242, 234, 0.9)",
+  "text": "rgb(44, 50, 58)",
+  "link": "rgb(50, 113, 172)",
+  "linkHover": "rgb(30, 80, 130)"
+}
+```
+
+### Building
+
+```bash
+docker build -t erugo:saru --build-arg VERSION=0.5.2-saru -f docker/alpine/Dockerfile .
+```
 
 ## Quick Start
 

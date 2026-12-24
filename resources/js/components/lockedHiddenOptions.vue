@@ -57,8 +57,10 @@ const summary = computed(() => {
 <style lang="scss" scoped>
 .locked-hidden-options {
   width: 100%;
-  background: var(--panel-section-background-color);
-  border-radius: 5px;
+  background: var(--panel-item-background-color);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 400;
 }
 
 // Reset the shared button styles: this is a disclosure row, not an action
@@ -69,9 +71,9 @@ const summary = computed(() => {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px;
+  padding: 10px 14px;
   cursor: pointer;
-  color: var(--panel-text-color);
+  color: var(--panel-item-text-color);
 
   &:focus-visible {
     outline: 2px solid var(--checkbox-checked-background-color);
@@ -112,7 +114,8 @@ const summary = computed(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 0 10px 10px;
+  padding: 0 14px 12px;
+  color: var(--panel-item-text-color);
 
   // The shared style keeps a second grid row for help text under every box
   .checkbox-container {
