@@ -29,13 +29,22 @@ class Share extends Model
     'password',
     'deletion_requested_at',
     'deletion_requested_by',
+    'locked_hidden',
   ];
 
   protected $casts = [
     'expires_at' => 'datetime',
     'deletes_at' => 'datetime',
     'deletion_requested_at' => 'datetime',
+    'locked_hidden' => 'array',
   ];
+
+  /**
+   * Details a password-protected share can keep to itself until it is unlocked:
+   * the file list, its stats (file count and size), the sender's message and name,
+   * and the share's own name.
+   */
+  public const LOCKED_HIDEABLE = ['files', 'stats', 'message', 'sender', 'name'];
 
   protected $appends = [
     'expired',
@@ -68,6 +77,55 @@ class Share extends Model
   public function user()
   {
     return $this->belongsTo(User::class);
+  }
+
+  public function recipients()
+  {
+    return $this->hasMany(ShareRecipient::class);
+  }
+
+  /** Record someone who has just been sent the share's link. */
+  public function rememberRecipient(array $recipient): void
+  {
+    $this->recipients()->create([
+      'name' => $recipient['name'],
+      'email' => $recipient['email'],
+      'notified_at' => now(),
+    ]);
+  }
+
+  /**
+   * The share's owner, or whoever created the reverse-share invite it came from.
+   */
+  public function isOwnedBy($user): bool
+  {
+    return $this->user_id == $user->id || ($this->invite && $this->invite->user_id == $user->id);
+  }
+
+  /** Admins can manage any share, everyone else their own. */
+  public function canBeManagedBy($user): bool
+  {
+    return $user->admin || $this->isOwnedBy($user);
+  }
+
+  /**
+   * The details this share hides while locked. One that never had a choice
+   * made for it hides everything.
+   */
+  public function hiddenWhileLocked(): array
+  {
+    return array_values(array_intersect(self::LOCKED_HIDEABLE, $this->locked_hidden ?? self::LOCKED_HIDEABLE));
+  }
+
+  /**
+   * The details new shares hide while locked, from the locked_hidden_default_* settings.
+   */
+  public static function defaultLockedHidden(): array
+  {
+    return array_values(array_filter(
+      self::LOCKED_HIDEABLE,
+      fn (string $detail) => Setting::isOn('locked_hidden_default_' . $detail)
+    ));
   }
 
   public function invite()
@@ -432,6 +490,9 @@ class Share extends Model
 
       $this->status = 'deleted';
       $this->save();
+
+      // Recipients are personal data kept only so they can be told about this share
+      $this->recipients()->delete();
 
       if ($this->invite) {
         $this->invite->delete();

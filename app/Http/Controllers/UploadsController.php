@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
 
 use App\Models\Share;
@@ -84,7 +85,10 @@ class UploadsController extends Controller
       'description' => ['max:500'],
       'uploadIds' => ['required', 'array'],
       'uploadIds.*' => ['required', 'string'],
-      'expiry_date' => ['required', 'date']
+      'expiry_date' => ['required', 'date'],
+      'locked_hidden' => ['sometimes', 'array'],
+      'locked_hidden.*' => ['string', Rule::in(Share::LOCKED_HIDEABLE)],
+      'remember_recipients' => ['sometimes', 'boolean']
     ]);
 
     if ($validator->fails()) {
@@ -268,7 +272,10 @@ class UploadsController extends Controller
       // Nothing is zipped ahead of time, so the share can be downloaded as
       // soon as its files are in place.
       'status' => 'ready',
-      'password' => $password ? Hash::make($password) : null
+      'password' => $password ? Hash::make($password) : null,
+      'locked_hidden' => $request->has('locked_hidden')
+        ? array_values(array_unique($request->input('locked_hidden', [])))
+        : Share::defaultLockedHidden()
     ]);
 
     // Create a mapping from upload_id to file for path lookup (for non-bundle uploads)
@@ -461,8 +468,14 @@ class UploadsController extends Controller
 
     // Process recipients if provided (normal share flow)
     if ($request->has('recipients') && is_array($request->recipients)) {
+      // Keep who was sent the link, so they can be told if it changes, unless asked not to
+      $rememberRecipients = $request->boolean('remember_recipients', Setting::isOn('remember_recipients_default'));
+
       foreach ($request->recipients as $recipient) {
         if (is_array($recipient) && isset($recipient['name']) && isset($recipient['email'])) {
+          if ($rememberRecipients) {
+            $share->rememberRecipient($recipient);
+          }
           $this->sendShareCreatedEmail($share, $recipient);
         }
       }

@@ -19,6 +19,7 @@
         "laravel/tinker": "^3.0",
         "php-open-source-saver/jwt-auth": "^2.8",
         "rcrowe/twigbridge": "^0.14.8",
+        "socialiteproviders/apple": "^6.0",
         "socialiteproviders/authentik": "^5.2",
         "socialiteproviders/microsoft-azure": "^5.2",
         "web-auth/webauthn-lib": "^5.1"

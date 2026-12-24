@@ -10,6 +10,7 @@ use App\Http\Middleware\NoUsersMiddleware as NoUsers;
 use App\Http\Middleware\EnsureLivesharesAvailable as LivesharesAvailable;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SharesController;
+use App\Http\Controllers\ShareRecipientsController;
 use App\Http\Controllers\BackgroundsController;
 use App\Services\SettingsService;
 use App\Http\Controllers\ThemesController;
@@ -186,6 +187,16 @@ Route::group([], function ($router) {
         Route::get('/group/{group}', [SettingsController::class, 'readGroup'])->name('settings.readGroup');
     });
 
+    //suggest people the user has sent shares to before [auth]
+    Route::get('/recipients/suggestions', [ShareRecipientsController::class, 'suggestions'])
+        ->middleware('auth')
+        ->name('recipients.suggestions');
+
+    //remove an email address from the recipients of every share [auth, admin]
+    Route::post('/recipients/forget', [ShareRecipientsController::class, 'forget'])
+        ->middleware(['auth', Admin::class])
+        ->name('recipients.forget');
+
     //manage shares [auth]
     Route::group(['prefix' => 'shares', 'middleware' => ['auth']], function ($router) {
         //get my shares
@@ -199,6 +210,21 @@ Route::group([], function ($router) {
 
         //set download limit
         Route::post('/{id}/set-download-limit', [SharesController::class, 'setDownloadLimit'])->name('shares.setDownloadLimit');
+
+        //edit a share (name, hidden details, remove password)
+        Route::put('/{id}', [SharesController::class, 'update'])->name('shares.update');
+
+        //give a share a new link and/or password, optionally telling chosen recipients
+        Route::post('/{id}/change-access', [SharesController::class, 'changeAccess'])->name('shares.changeAccess');
+
+        //a share's recipients
+        Route::post('/{id}/recipients', [ShareRecipientsController::class, 'store'])->name('shares.recipients.store');
+        Route::put('/{id}/recipients/{recipientId}', [ShareRecipientsController::class, 'update'])->name('shares.recipients.update');
+        Route::delete('/{id}/recipients/{recipientId}', [ShareRecipientsController::class, 'destroy'])->name('shares.recipients.destroy');
+        Route::post('/{id}/recipients/{recipientId}/resend', [ShareRecipientsController::class, 'resend'])->name('shares.recipients.resend');
+
+        //short-lived link to download a share even once it has expired (admins and owners)
+        Route::post('/{id}/download-link', [SharesController::class, 'signedDownloadLink'])->name('shares.downloadLink');
 
         //prune expired shares
         Route::post('/prune-expired', [SharesController::class, 'pruneExpiredShares'])->name('shares.pruneExpired');
@@ -281,6 +307,11 @@ Route::group([], function ($router) {
 
     //read active theme [public]
     Route::get('/themes/active', [ThemesController::class, 'getActiveTheme'])->name('themes.getActive');
+
+    //download a share with a signed link from download-link [public]
+    Route::get('/shares/{id}/signed-download', [SharesController::class, 'signedDownload'])
+        ->middleware('signed:relative')
+        ->name('shares.signedDownload');
 
     //read shares [public]
     Route::get('/shares/{share}', [SharesController::class, 'read'])->name('shares.read')->middleware('throttle:share-lookup');

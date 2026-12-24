@@ -59,6 +59,17 @@ final class SettingAccess
         'upload_parallel_connections' => SettingVisibility::Public,
         // Read by My Shares to show the Replace file button to share owners.
         'allow_file_replacement' => SettingVisibility::Public,
+        // The page itself carries these (see getSettings() in routes/web.php).
+        'remember_recipients_default' => SettingVisibility::Public,
+        'recipient_suggestions_enabled' => SettingVisibility::Public,
+        'password_in_email_allowed' => SettingVisibility::Public,
+        'owner_download_expired_enabled' => SettingVisibility::Public,
+        'admin_download_expired_enabled' => SettingVisibility::Public,
+        'locked_hidden_default_files' => SettingVisibility::Public,
+        'locked_hidden_default_stats' => SettingVisibility::Public,
+        'locked_hidden_default_message' => SettingVisibility::Public,
+        'locked_hidden_default_sender' => SettingVisibility::Public,
+        'locked_hidden_default_name' => SettingVisibility::Public,
         'share_url_mode' => SettingVisibility::Admin,
         'share_url_pattern' => SettingVisibility::Admin,
 
@@ -84,6 +95,7 @@ final class SettingAccess
         'email_subject_accountCreatedMail.twig' => SettingVisibility::Admin,
         'email_subject_passwordResetMail.twig' => SettingVisibility::Admin,
         'email_subject_reverseShareInviteMail.twig' => SettingVisibility::Admin,
+        'email_subject_shareAccessChangedMail.twig' => SettingVisibility::Admin,
         'email_subject_shareCreatedMail.twig' => SettingVisibility::Admin,
         'email_subject_shareDeletedWarningMail.twig' => SettingVisibility::Admin,
         'email_subject_shareDeletionWarningMail.twig' => SettingVisibility::Admin,

@@ -13,6 +13,15 @@ class Setting extends Model
     // leak the old value of a secret setting.
     protected $hidden = ['previous_value'];
 
+    /**
+     * Whether an on/off setting is on. One that isn't in the database yet
+     * counts as on. Reads the database, not the cached settings.
+     */
+    public static function isOn(string $key): bool
+    {
+        return filter_var(static::where('key', $key)->value('value') ?? true, FILTER_VALIDATE_BOOLEAN);
+    }
+
     // The settings are cached as one list. Drop it whenever a setting
     // changes, however the change was made.
     protected static function booted(): void

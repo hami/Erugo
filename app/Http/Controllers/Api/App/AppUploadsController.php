@@ -284,6 +284,7 @@ class AppUploadsController extends Controller
             'status' => 'ready',
             'password' => $request->password ? Hash::make($request->password) : null,
             'download_limit' => $request->download_limit,
+            'locked_hidden' => Share::defaultLockedHidden(),
         ]);
 
         // Create a mapping from upload_id to file for path lookup (for non-bundle uploads)
@@ -459,8 +460,13 @@ class AppUploadsController extends Controller
 
         // Process recipients if provided (normal share flow)
         if ($request->has('recipients') && is_array($request->recipients)) {
+            $rememberRecipients = Setting::isOn('remember_recipients_default');
+
             foreach ($request->recipients as $recipient) {
                 if (is_array($recipient) && isset($recipient['name']) && isset($recipient['email'])) {
+                    if ($rememberRecipients) {
+                        $share->rememberRecipient($recipient);
+                    }
                     $this->sendShareCreatedEmail($share, $recipient);
                 }
             }
